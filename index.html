@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Bringing imagination to life, one frame at a time. Welcome to my animation portfolio, where every movement tells a story.">
 <meta property="og:type" content="website"><meta property="og:title" content="Beholder Of The Eye animation portfolio"><meta property="og:description" content="Bringing imagination to life, one frame at a time. Welcome to my animation portfolio, where every movement tells a story."><meta property="og:url" content="https://beholderoftheeye.github.io/"><link rel="canonical" href="https://beholderoftheeye.github.io/"><meta property="og:image" content="https://beholderoftheeye.github.io/share.png"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0c1433"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#080d29"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=Zen+Kaku+Gothic+New:wght@500;700&amp;display=swap">
 <style>*{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scrollbar-color:var(--lid) var(--ink);-webkit-text-size-adjust:100%}
@@ -19,12 +19,28 @@ h1,h2,h3{font-family:"Dela Gothic One",sans-serif;font-weight:400;line-height:1.
 ::selection{background:var(--accent);color:var(--ink)}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
 
+/* Light and texture. --weave, --veins and --grain are drawn by the page; colors come from the theme */
+@property --c{syntax:'<color>';inherits:true;initial-value:#ffb52e}
+#home,main>section,footer{isolation:isolate;background-image:var(--grain)!important;background-size:160px!important}
+.fib,.fib canvas,.aura{position:absolute;display:block;pointer-events:none}
+.fib{--s:1200px;width:var(--s);height:var(--s);left:calc(var(--x,50%) - var(--s)/2);top:calc(var(--y,50%) - var(--s)/2);z-index:-1}
+.fib canvas{left:0;top:0;width:100%;height:100%;color:var(--f,var(--c));opacity:0;transition:opacity .9s}
+.fib .ready{opacity:var(--o,.26)}
+.fib .spot{width:520px;height:520px;opacity:1;color:var(--hot,color-mix(in oklab,var(--f,var(--c)),var(--paper) 35%));transition:none;will-change:transform}
+.aura{z-index:-2;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklab,var(--c) 62%,transparent),color-mix(in oklab,var(--c) 24%,transparent) 48%,transparent)}
+.fx{position:absolute;inset:calc(var(--arc)*-1) 0 0;overflow:hidden;z-index:-1;border-radius:50% 50% 0 0/var(--arc) var(--arc) 0 0;pointer-events:none}
+main{overflow-x:clip}
+.side{position:relative;z-index:1}
+
 /* First screen */
 :root{--tabs:86px}
 html{scroll-padding-top:calc(var(--tabs) - 2px)}
-#home{position:relative;height:calc(100svh - var(--tabs));min-height:560px;overflow:hidden;background:var(--ink)}
+#home{--c:var(--accent);position:relative;height:calc(100svh - var(--tabs));min-height:560px;overflow:hidden;background:var(--ink)}
 .stage,.lens,.eye{position:absolute;inset:0;width:100%;height:100%}
 .eye{display:block;overflow:visible}
+.stage .aura{width:calc(var(--er)*6.4);height:calc(var(--er)*4.6);left:calc(var(--ex) - var(--er)*3.200);top:calc(var(--ey) - var(--er)*2.300)}
+.stage .fib{--s:calc(var(--er)*6.200);--x:var(--ex);--y:var(--ey);--o:.42}
+.stage{isolation:isolate}
 .lens{pointer-events:none}
 .pupil{position:absolute;left:0;top:0;border-radius:50%;overflow:hidden;background:var(--ink)}
 .pupil video{mix-blend-mode:lighten;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.1)}
@@ -33,7 +49,8 @@ h1{position:absolute;z-index:3;left:var(--pad);top:clamp(12px,1.800vw,24px);whit
 .say{left:var(--pad)}
 .what{right:var(--pad);text-align:right}
 .what b{display:block;font:400 clamp(21px,2.300vw,36px)/1.1 "Dela Gothic One",sans-serif;text-wrap:balance}
-.what a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration-thickness:2px;text-underline-offset:.25em}
+.what button,.what a{display:inline-flex;text-decoration:underline;align-items:center;min-height:44px;font-weight:700;text-decoration-thickness:2px;text-underline-offset:.25em}
+.what button{margin-right:20px}
 
 /* Tabs */
 .tabs{position:sticky;top:0;z-index:20;height:var(--tabs);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:center;padding:0 var(--pad);background:var(--panel)}
@@ -55,6 +72,7 @@ main>section+section,footer{padding-top:clamp(36px,4.500vw,72px)}
 h2{font-size:clamp(38px,6.600vw,96px);max-width:9.500em;text-wrap:balance}
 p{text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;gap:.55em;min-height:52px;padding:0 24px;border-radius:26px;background:var(--accent);color:var(--ink);font-weight:700;font-size:18px;text-decoration:none;transition:border-radius .35s cubic-bezier(.16,1,.3,1),background .2s}
+.btn:hover{box-shadow:0 6px 30px color-mix(in oklab,var(--accent) 45%,transparent)}
 .btn:hover,a:hover>.info .btn,a:hover>.row .btn{border-radius:4px 26px 4px 26px}
 
 .games{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(48px,6vw,96px) var(--col);margin-top:clamp(32px,4vw,60px)}
@@ -67,6 +85,12 @@ p{text-wrap:pretty}
 .game>a,.game>.face{display:block;text-decoration:none}
 .game a:hover .pic,.game a:focus-visible .pic{border-radius:34% 6px 34% 6px}
 .game a:hover .pic img{scale:1.04}
+.shot{display:block;position:relative;isolation:isolate}
+.cast{position:absolute;inset:6% 4% -5%;width:92%;height:99%;object-fit:cover;z-index:-1;filter:blur(38px) saturate(1.5);opacity:.5;transition:opacity .5s}
+.game a:hover .cast{opacity:.95}
+#games .fib{--f:color-mix(in oklab,var(--lid) 60%,#7fa8ff);--hot:var(--accent);--o:.6}
+#games .a{--s:min(130vw,1700px);--x:102%;--y:16%}
+#games .b{--s:min(110vw,1400px);--x:-4%;--y:78%}
 .game .info{display:block;padding-top:24px}
 .game h3{font-size:clamp(28px,3.400vw,52px);overflow-wrap:anywhere;text-wrap:balance}
 .game .about{margin-top:10px;max-width:34em}
@@ -81,12 +105,15 @@ p{text-wrap:pretty}
   .game:nth-child(3n) .info,.game:nth-child(3n+1):last-child .info{padding:0 0 0 clamp(0px,2vw,32px)}
 }
 
+#track-record .fib{width:100%;height:100%;left:0;top:0;--f:color-mix(in oklab,var(--lid) 45%,#5b9dff);--hot:color-mix(in oklab,var(--accent),var(--ink) 12%);--o:.5}
 #track-record{background:var(--paper);color:var(--ink);text-align:center}
 #track-record h2{font-size:clamp(24px,2.600vw,38px);max-width:none}
 .review{margin:clamp(28px,3.500vw,52px) 0 0}
 .review+.review{margin-top:clamp(56px,7vw,110px)}
 .stars{display:flex;justify-content:center;gap:clamp(4px,.7vw,10px);color:var(--accent)}
 .stars svg{width:clamp(44px,5vw,76px);overflow:visible}
+.stars svg{transition:rotate .6s cubic-bezier(.16,1,.3,1)}
+.stars svg:hover{rotate:72deg}
 .stars path{stroke:var(--ink);stroke-width:2.600;stroke-linejoin:round}
 blockquote{margin:clamp(20px,2.600vw,38px) auto;font:400 clamp(36px,7vw,96px)/1.08 "Dela Gothic One",sans-serif;max-width:12em;text-wrap:balance}
 figcaption{font-size:clamp(19px,1.700vw,25px);font-weight:700}
@@ -101,10 +128,23 @@ mark{background:var(--ink);color:var(--paper);padding:.15em .6em;border-radius:1
 .side{grid-column:9/span 4}
 .work:nth-child(even) .screen{grid-column:5/span 8;order:2}
 .work:nth-child(even) .side{grid-column:1/span 4}
+.screen{position:relative;isolation:isolate}
+.screen video{transition:box-shadow .9s}
+.lit .screen video{box-shadow:0 8px 110px 6px color-mix(in oklab,var(--c) 42%,transparent)}
+.screen .fib{--s:min(1500px,170%);--o:.12;width:auto;height:auto;left:50%;top:50%;width:min(1500px,170%);aspect-ratio:1;translate:-50% -50%}
+.lit .fib .ready{--o:.5}
+.line{position:relative;height:48px}
+.line::before,.line::after{content:"";position:absolute;pointer-events:none}
+.line::before{left:0;right:0;top:23px;height:2px;background:linear-gradient(90deg,var(--c) calc(var(--t,0)*100%),color-mix(in oklab,var(--paper) 35%,transparent) 0)}
+.line::after{left:calc(var(--t,0)*100%);top:9px;width:4px;height:30px;margin-left:-2px;border-radius:2px;background:var(--paper);box-shadow:0 0 14px 3px var(--c)}
+.line i{position:absolute;left:calc(var(--k)*100%);top:19px;width:10px;height:10px;margin-left:-5px;rotate:45deg;background:var(--c);pointer-events:none}
+.line input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.line:has(:focus-visible){outline:3px solid var(--paper);outline-offset:2px;border-radius:4px}
 .screen video{display:block;width:100%;height:auto;cursor:pointer;border-radius:4px;background:var(--ink)}
 .screen video:fullscreen{object-fit:contain;border-radius:0}
 .pupil video.own,.flat .pupil video{mix-blend-mode:normal}
 .ctl{display:flex;gap:8px;margin-top:18px}
+.pose.on{box-shadow:0 4px 22px color-mix(in oklab,var(--c) 65%,transparent)}
 .ctl button{width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;transition:background .2s,color .2s}
 .ctl button:hover{background:var(--c);color:var(--ink)}
 .ctl svg{width:19px;height:19px}
@@ -117,16 +157,21 @@ mark{background:var(--ink);color:var(--paper);padding:.15em .6em;border-radius:1
 
 #rates{background:var(--accent);color:var(--ink);overflow:clip;overflow-clip-margin:var(--arc)}
 #rates h2{font-size:clamp(24px,2.600vw,38px)}
-#rates>*:not(.pupil2){position:relative;z-index:1}
+#rates .fib{--f:var(--ink);--hot:var(--paper);--s:max(150vw,1500px);--x:calc(100% - 8.500vw);--o:.3}
+#rates>*:not(.pupil2):not(.fx){position:relative;z-index:1}
 .rate{margin-top:clamp(16px,2vw,30px)}
 .rate b{display:block;font:400 clamp(60px,10.500vw,176px)/1 "Dela Gothic One",sans-serif;white-space:nowrap}
 .rate .for{display:block;margin-top:.5em;font-size:clamp(21px,2.200vw,34px);font-weight:700;line-height:1.25;max-width:20em}
 #rates .btn{margin-top:clamp(24px,3vw,44px);background:var(--ink);color:var(--paper)}
 .pupil2{position:absolute;right:-7vw;top:50%;width:min(31vw,520px);aspect-ratio:1;translate:0 -50%}
 .pupil2 svg{position:absolute;inset:-28%;width:156%;height:156%;overflow:visible}
-.pupil2 img{position:absolute;inset:11%;width:78%;height:78%;border-radius:50%;mix-blend-mode:lighten;object-fit:cover}
+.pupil2 .hole{transition:scale .6s cubic-bezier(.16,1,.3,1)}
+#rates:has(.btn:hover) .pupil2 .hole{scale:1.3}
+#rates:has(.btn:hover) .pupil2 img{scale:1.3}
+.pupil2 img{translate:calc(var(--gx,0)*16px) calc(var(--gy,0)*10px);transition:scale .6s cubic-bezier(.16,1,.3,1);position:absolute;inset:11%;width:78%;height:78%;border-radius:50%;mix-blend-mode:lighten;object-fit:cover}
 
 footer{padding-bottom:24px}
+#about .fib{--f:color-mix(in oklab,var(--lid) 60%,#7fa8ff);--hot:var(--accent);--s:max(100vw,1100px);--x:84%;--y:66%;--o:.6}
 .last{display:grid;grid-template-columns:7fr 5fr;gap:40px var(--col);align-items:end}
 .facts{display:flex;flex-wrap:wrap;gap:20px clamp(32px,5vw,80px);margin-top:clamp(20px,2.400vw,36px);font-size:clamp(18px,1.600vw,24px);line-height:1.3}
 .facts span{display:block}.facts span+span{font-weight:700}
@@ -135,7 +180,7 @@ footer h3{font-size:clamp(40px,6.600vw,96px);margin-top:clamp(56px,7vw,110px);ma
 .peek svg{display:block;width:100%;height:auto;overflow:visible}
 .peek .ir{transform:translate(calc(var(--gx,0)*9px),calc(var(--gy,0)*3px))}
 .peek .up{transform:translateY(-1px);transition:transform .25s cubic-bezier(.3,0,.2,1)}
-.peek .up{transform:translateY(-14px)}.peek:hover .up{transform:translateY(38px)}
+.peek .up{transform:translateY(-14px)}.peek:hover .up,.peek.wink .up{transform:translateY(38px)}
 .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(24px,2.600vw,40px);font-weight:700}
 .links .btn{min-height:64px;border-radius:32px;padding:0 30px;font-size:clamp(18px,1.700vw,24px)}
 .links a.btn{background:var(--lid);color:var(--paper)}
@@ -170,8 +215,10 @@ label:focus-within{outline:3px solid currentColor;outline-offset:2px}
   #home{height:auto;min-height:0;display:flex;flex-direction:column;padding-top:16px}
   h1{position:static;margin:0 var(--pad);white-space:normal}
   .stage{position:relative;inset:auto;height:min(100vw,56svh)}
+  #rates .fib{--x:92%;--y:88%}
+  .what{flex-wrap:wrap}.what b{flex:1 0 100%}.what button{margin:0}
   .what,.say{position:static;width:auto;text-align:left;margin:0 var(--pad);font-size:18px}
-  .what{order:2;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .what{order:2;display:flex;justify-content:space-between;align-items:center;gap:0 16px}
   .say{order:3;padding:6px 0 28px}
   .tabs{gap:2px;padding:0 6px}
   .tabs a{flex-direction:column;justify-content:center;gap:3px;font-size:13px;text-align:center}
@@ -192,8 +239,8 @@ label:focus-within{outline:3px solid currentColor;outline-offset:2px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style></head><body>
-<script type="application/json" id="content">{"name": "Beholder Of The Eye", "statement": "Bringing imagination to life, one frame at a time. Welcome to my animation portfolio, where every movement tells a story.", "paper": "#eaf0ff", "ink": "#0c1433", "accent": "#ffb52e", "gamesTab": "Games", "gamesTitle": "Games I contributed to", "games": [{"name": "Dress my room", "about": "An interior management game.", "role": "Contributor", "plays": "3.9M", "likes": "41K", "online": "57", "url": "https://www.roblox.com/games/97346690830559/Dress-my-room", "image": "img/game-1.jpg"}, {"name": "A Very Deep Pool", "about": "A pool roleplay game with big slides and a very deep bottom to reach.", "role": "Contributor", "plays": "61.2M", "likes": "52K", "online": "1", "url": "https://www.roblox.com/games/16539629369/A-Very-Deep-Pool", "image": "img/game-2.jpg"}, {"name": "Avatar Arena", "about": "A PvP arena game where players bend earth, water, fire and air.", "role": "Contributor", "plays": "181K", "likes": "1.3K", "online": "17", "url": "https://www.roblox.com/games/83330133213688/Avatar-Arena", "image": "img/game-3.jpg"}], "reviewsTab": "Track record", "reviewsTitle": "Track record", "reviews": [{"stars": 5, "text": "Made awesome animations for my game", "by": "Vouchez"}], "worksTab": "Works", "worksTitle": "Works", "works": [{"title": "Backflip", "note": "Deep crouch, tight tuck, soft landing.", "color": "#ffb52e", "src": "clips/backflip.mp4", "poster": "clips/backflip-poster.jpg", "eye": "clips/backflip-eye.mp4", "eyePoster": "clips/backflip-eye-poster.jpg", "strip": "clips/backflip-strip.webp", "poses": [4.68, 4.94, 5.21, 5.51, 5.78, 6.04, 6.34, 6.61]}, {"title": "Anime backflip", "note": "The same flip pushed further, with a higher jump and more hang at the top.", "color": "#7fa8ff", "src": "clips/anime.mp4", "poster": "clips/anime-poster.jpg", "eye": "clips/anime-eye.mp4", "eyePoster": "clips/anime-eye-poster.jpg", "strip": "clips/anime-strip.webp", "poses": [0.08, 0.38, 0.68, 1.01, 1.31, 1.61, 1.94, 2.24]}, {"title": "Spinning back kick", "note": "A full turn on the standing leg, with the heel driving straight through.", "color": "#ffd98a", "src": "clips/backkick.mp4", "poster": "clips/backkick-poster.jpg", "eye": "clips/backkick-eye.mp4", "eyePoster": "clips/backkick-eye-poster.jpg", "strip": "clips/backkick-strip.webp", "poses": [0.58, 0.78, 0.94, 1.14, 1.31, 1.51, 1.71, 1.88]}, {"title": "Tornado kick", "note": "A 360° jumping kick that lands its hit near the top of the jump.", "color": "#a9c4ff", "src": "clips/tornado.mp4", "poster": "clips/tornado-poster.jpg", "eye": "clips/tornado-eye.mp4", "eyePoster": "clips/tornado-eye-poster.jpg", "strip": "clips/tornado-strip.webp", "poses": [3.94, 4.18, 4.38, 4.61, 4.81, 5.04, 5.28, 5.48]}, {"title": "540° hook kick", "note": "A turn and a half in the air, hooking the heel through before landing.", "color": "#ff9a5c", "src": "clips/hook540.mp4", "poster": "clips/hook540-poster.jpg", "eye": "clips/hook540-eye.mp4", "eyePoster": "clips/hook540-eye-poster.jpg", "strip": "clips/hook540-strip.webp", "poses": [5.08, 5.34, 5.58, 5.81, 6.08, 6.34, 6.58, 6.81]}], "ratesTab": "Rates", "ratesTitle": "Rates", "rates": [{"price": "1500 R$", "detail": "for 1 animation depending on complexity"}], "aboutTab": "About", "aboutTitle": "About", "facts": [{"label": "Focus", "value": "Character animation"}, {"label": "Made in", "value": "Blender, Eclipse Animator"}], "contactTitle": "Want a move animated?", "links": [{"label": "Discord", "url": "srijeet_"}, {"label": "Roblox", "url": "https://www.roblox.com/users/4555145192/profile"}, {"label": "X", "url": ""}]}</script>
-<script type="application/json" id="posters">{}</script>
+<script type="application/json" id="content">{"name": "Beholder Of The Eye", "statement": "Bringing imagination to life, one frame at a time. Welcome to my animation portfolio, where every movement tells a story.", "paper": "#eaf0ff", "ink": "#080d29", "accent": "#ffb52e", "gamesTab": "Games", "gamesTitle": "Games I contributed to", "games": [{"name": "Dress my room", "about": "An interior management game.", "role": "Contributor", "plays": "3.9M", "likes": "41K", "online": "57", "url": "https://www.roblox.com/games/97346690830559/Dress-my-room", "image": "img/game-1.jpg"}, {"name": "A Very Deep Pool", "about": "A pool roleplay game with big slides and a very deep bottom to reach.", "role": "Contributor", "plays": "61.2M", "likes": "52K", "online": "1", "url": "https://www.roblox.com/games/16539629369/A-Very-Deep-Pool", "image": "img/game-2.jpg"}, {"name": "Avatar Arena", "about": "A PvP arena game where players bend earth, water, fire and air.", "role": "Contributor", "plays": "181K", "likes": "1.3K", "online": "17", "url": "https://www.roblox.com/games/83330133213688/Avatar-Arena", "image": "img/game-3.jpg"}], "reviewsTab": "Track record", "reviewsTitle": "Track record", "reviews": [{"stars": 5, "text": "Made awesome animations for my game", "by": "Vouchez"}], "worksTab": "Works", "worksTitle": "Works", "works": [{"title": "Backflip", "note": "Deep crouch, tight tuck, soft landing.", "color": "#ffb52e", "src": "clips/backflip.mp4", "poster": "clips/backflip-poster.jpg", "eye": "clips/backflip-eye.mp4", "eyePoster": "clips/backflip-eye-poster.jpg", "strip": "clips/backflip-strip.webp", "poses": [4.68, 4.94, 5.21, 5.51, 5.78, 6.04, 6.34, 6.61]}, {"title": "Anime backflip", "note": "The same flip pushed further, with a higher jump and more hang at the top.", "color": "#5b9dff", "src": "clips/anime.mp4", "poster": "clips/anime-poster.jpg", "eye": "clips/anime-eye.mp4", "eyePoster": "clips/anime-eye-poster.jpg", "strip": "clips/anime-strip.webp", "poses": [0.08, 0.38, 0.68, 1.01, 1.31, 1.61, 1.94, 2.24]}, {"title": "Spinning back kick", "note": "A full turn on the standing leg, with the heel driving straight through.", "color": "#3fdcc0", "src": "clips/backkick.mp4", "poster": "clips/backkick-poster.jpg", "eye": "clips/backkick-eye.mp4", "eyePoster": "clips/backkick-eye-poster.jpg", "strip": "clips/backkick-strip.webp", "poses": [0.58, 0.78, 0.94, 1.14, 1.31, 1.51, 1.71, 1.88]}, {"title": "Tornado kick", "note": "A 360° jumping kick that lands its hit near the top of the jump.", "color": "#a58bff", "src": "clips/tornado.mp4", "poster": "clips/tornado-poster.jpg", "eye": "clips/tornado-eye.mp4", "eyePoster": "clips/tornado-eye-poster.jpg", "strip": "clips/tornado-strip.webp", "poses": [3.94, 4.18, 4.38, 4.61, 4.81, 5.04, 5.28, 5.48]}, {"title": "540° hook kick", "note": "A turn and a half in the air, hooking the heel through before landing.", "color": "#ff8a4a", "src": "clips/hook540.mp4", "poster": "clips/hook540-poster.jpg", "eye": "clips/hook540-eye.mp4", "eyePoster": "clips/hook540-eye-poster.jpg", "strip": "clips/hook540-strip.webp", "poses": [5.08, 5.34, 5.58, 5.81, 6.08, 6.34, 6.58, 6.81]}], "ratesTab": "Rates", "ratesTitle": "Rates", "rates": [{"price": "1500 R$", "detail": "for 1 animation depending on complexity"}], "aboutTab": "About", "aboutTitle": "About", "facts": [{"label": "Focus", "value": "Character animation"}, {"label": "Made in", "value": "Blender, Eclipse Animator"}], "contactTitle": "Want a move animated?", "links": [{"label": "Discord", "url": "srijeet_"}, {"label": "Roblox", "url": "https://www.roblox.com/users/4555145192/profile"}, {"label": "X", "url": ""}]}</script>
+<script type="application/json" id="posters">{"_art": {"weave": "img/weave.webp", "veins": "img/veins.webp"}}</script>
 <div id="page"></div>
 <div id="tools" role="region" aria-label="Editing tools"><p id="msg" role="status">Click any text to change it.</p><label>Theme <select id="theme"><option value="">Custom</option><option>Midnight</option><option>Graphite</option><option>Lagoon</option></select></label><label>Background <input type="color" id="ink"></label><label>Text <input type="color" id="paper"></label><label>Accent <input type="color" id="accent"></label><button id="undo">Undo</button><button id="cancel">Cancel</button><button id="save">Save</button></div>
 <script>
@@ -213,11 +260,11 @@ const FULL='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 2h7v7M18 2l
 const STAR='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l5.600 11.800 12.900 1.700-9.500 8.900 2.400 12.800L20 31 8.600 37.200 11 24.400 1.500 15.500l12.900-1.700z" fill="currentColor"/></svg>';
 const STATS=[['plays','plays'],['likes','likes'],['online','playing now']];
 const THEMES={ // background, text, accent, then one eye color for each work
-  Midnight:['#0c1433','#eaf0ff','#ffb52e',['#ffb52e','#7fa8ff','#ffd98a','#a9c4ff','#ff9a5c']],
+  Midnight:['#080d29','#eaf0ff','#ffb52e',['#ffb52e','#5b9dff','#3fdcc0','#a58bff','#ff8a4a']],
   Graphite:['#26282c','#f3f1ec','#ff8a1f',['#ff8a1f','#6fb1ff','#ffc24d','#ff6b57','#8fd6b4']],
   Lagoon:['#06262b','#e6f6f0','#ff9e7a',['#ff9e7a','#5cc9c0','#ffd08a','#8bb8f0','#f07f8f']]};
 const lum=h=>[1,3,5].reduce((s,i,k)=>s+parseInt(h.substr(i,2),16)*[.3,.59,.11][k],0);
-const PALETTE=THEMES.Midnight[3], BASE={ink:'#0c1433',paper:'#eaf0ff',accent:'#ffb52e'};
+const PALETTE=THEMES.Midnight[3], BASE={ink:'#080d29',paper:'#eaf0ff',accent:'#ffb52e'};
 
 /* ---------- Videos ---------- */
 const urls={};
@@ -234,20 +281,48 @@ const posterOf=w=>/^clips\//.test(w.poster)?w.poster:w.clip&&POSTER[w.clip]?.pos
 const eyePoster=w=>/^clips\//.test(w.eyePoster)?w.eyePoster:w.clip&&POSTER[w.clip]?.eye||'';
 const posesOf=w=>{const p=w.clip&&POSTER[w.clip]||(/^clips\//.test(w.strip)?w:null);return p&&/^(clips\/|data:image\/webp)/.test(p.strip)&&Array.isArray(p.poses)?p:null}; // key poses: one picture of eight, and the second each one happens
 const run=v=>v.play().catch(()=>{});
-const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v._on=e.isIntersecting;
+const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v._on=e.isIntersecting;v.closest('.work').classList.toggle('lit',v._on);
   if(!v._on)v.pause();else{if(!v.src){const w=C.works[v.dataset.i];const u=w&&srcOf(w);if(u)v.src=u}if(!calm&&!v._held)run(v)}}),{threshold:.2});
 
+/* ---------- Textures: drawn once by the page itself, then only recolored ---------- */
+const ART=POSTER._art||{}, WEAVE=/^(data:image\/webp|img\/)/.test(ART.weave)?ART.weave:'', VEINS=/^(data:image\/webp|img\/)/.test(ART.veins)?ART.veins:'';
+function random(s){return ()=>(s=(s*16807)%2147483647)/2147483647}
+function grain(n){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),d=x.createImageData(n,n),rnd=random(5);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=rnd()<.5?0:255;d.data[i+3]=rnd()*rnd()*26}x.putImageData(d,0,0);return c.toDataURL()}
+const art={}; // the two pictures, white on clear
+const FIBRES=(k='')=>`<div class="fib ${k}" aria-hidden="true"><canvas></canvas>${lampy?'<canvas class="spot"></canvas>':''}</div>`;
+const lampy=matchMedia('(hover:hover)').matches&&!calm, near=new Set, SPOT=520;
+const lamp={x:0,y:0,tx:0,ty:0,moved:false,used:false};
+function paint(f){ // colors one patch of texture, only while it is near the screen
+  const im=art[f.classList.contains('veins')?'veins':'weave'],c=f.firstElementChild;if(!im)return;const b=f.getBoundingClientRect(),k=Math.min(1,(innerWidth<900?760:1100)/Math.max(b.width,1));
+  c.width=Math.max(1,b.width*k);c.height=Math.max(1,b.height*k);const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);x.globalCompositeOperation='source-in';x.fillStyle=getComputedStyle(c).color;x.fillRect(0,0,c.width,c.height);c.classList.add('ready')}
+const lit=new IntersectionObserver(es=>es.forEach(e=>{const f=e.target,c=f.firstElementChild;if(e.isIntersecting){near.add(f);paint(f)}else{near.delete(f);c.width=c.height=0;const s=c.nextElementSibling;if(s)s.width=0}lamp.moved=true}),{rootMargin:'300px'});
+function shine(){ // the patch under your pointer glows
+  for(const f of near){const s=f.lastElementChild,im=art[f.classList.contains('veins')?'veins':'weave'];if(!im||!s.classList.contains('spot'))continue;const b=f.getBoundingClientRect(),h=SPOT/2,X=lamp.x-b.left,Y=lamp.y-b.top;
+    if(X<-h||Y<-h||X>b.width+h||Y>b.height+h||b.bottom<0||b.top>innerHeight){if(s.width)s.width=0;continue}
+    if(s.width!==SPOT){s.width=s.height=SPOT;s._c=getComputedStyle(s).color}
+    const x=s.getContext('2d');x.globalCompositeOperation='copy';x.drawImage(im,h-X,h-Y,b.width,b.height);x.globalCompositeOperation='source-in';
+    const g=x.createRadialGradient(h,h,0,h,h,h);g.addColorStop(0,'#fff');g.addColorStop(1,'#fff0');x.fillStyle=s._c;x.fillRect(0,0,SPOT,SPOT);x.globalCompositeOperation='destination-in';x.fillStyle=g;x.fillRect(0,0,SPOT,SPOT);s.style.transform=`translate(${X-h}px,${Y-h}px)`}}
+function repaint(){near.forEach(paint);$$('.spot').forEach(s=>{s.width=0});lamp.moved=true}
+async function texture(){document.documentElement.style.setProperty('--grain',`url("${grain(160)}")`);
+  await Promise.all([['weave',WEAVE],['veins',VEINS]].map(async([k,u])=>{if(!u)return;const i=new Image;i.src=u;try{await i.decode();art[k]=i}catch{}}));repaint()}
+
 /* ---------- The eye ---------- */
-let E=null, cur=0, open=calm?1:0, intro=calm?1:-.15, shut=0, blink=null, eyeOn=true, dirty=true;
+let E=null, cur=0, open=calm?1:0, intro=calm?1:-.15, shut=0, blink=null, eyeOn=true, dirty=true, wide=1, wideTo=1;
 const gaze={x:0,y:0,tx:0,ty:0};
-if(matchMedia('(hover:hover)').matches&&!calm) addEventListener('pointermove',e=>{gaze.tx=e.clientX/innerWidth*2-1;gaze.ty=Math.max(-1,Math.min(1,e.clientY/innerHeight*2-1))},{passive:true});
+const lookAt=e=>{if(calm)return;gaze.tx=e.clientX/innerWidth*2-1;gaze.ty=Math.max(-1,Math.min(1,e.clientY/innerHeight*2-1))};
+const onIris=e=>{const s=$('.stage');if(!E||!s)return false;const b=s.getBoundingClientRect();return Math.hypot(e.clientX-b.left-E.cx,e.clientY-b.top-E.cy)<E.r};
+if(lampy){addEventListener('pointermove',e=>{lookAt(e);lamp.tx=e.clientX;lamp.ty=e.clientY;if(!lamp.used){lamp.used=true;lamp.x=lamp.tx;lamp.y=lamp.ty}lamp.moved=true;
+  const s=$('.stage'),on=eyeOn&&!!e.target.closest?.('.stage')&&onIris(e);if(s)s.style.cursor=on?'pointer':'';wideTo=on?1.09:1},{passive:true})}
+addEventListener('pointerdown',lookAt,{passive:true}); // on a phone the eye turns to where you tap
+const next=()=>{if(blink||intro<1)return;if(!calm)wide=.8;look((cur+1)%C.works.length)};
+document.addEventListener('click',e=>{if(e.target.closest?.('#next')||e.target.closest?.('.stage')&&onIris(e))next()});
 const sized=new ResizeObserver(()=>measure());
 const seesEye=new IntersectionObserver(es=>{eyeOn=es[0].isIntersecting;const v=$('.pupil video');if(v&&v.src)eyeOn&&!calm?run(v):v.pause()});
 function measure(){
   const s=$('.stage'); if(!s) return; const b=s.getBoundingClientRect(),w=b.width,h=b.height,wide=innerWidth>900; if(!w||!h) return;
   fitName();
   const top=wide?$('h1').offsetHeight*1.12:0,H=h-top,a=Math.min(w*(wide?(w<1300?.36:.4):.485),H*1.15),B=Math.min(H*.46,a*.8);
-  E={cx:w/2,cy:top+H*.5,a,b:B,r:B*.99,p:B*.74}; iris(); dirty=true;
+  E={cx:w/2,cy:top+H*.5,a,b:B,r:B*.99,p:B*.74}; iris(); dirty=true;const st=s.style;st.setProperty('--ex',E.cx+'px');st.setProperty('--ey',E.cy+'px');st.setProperty('--er',E.r+'px');
 }
 function lids(k){const {cx,cy,a,b}=E,q=b/.75*k,s=b/.75*(k*.94+.06),t=b*.10;
   const up=`M${cx-a} ${cy+t}C${cx-a*.5} ${cy-q} ${cx+a*.42} ${cy-q*1.02} ${cx+a} ${cy-t}`;
@@ -257,7 +332,7 @@ function spokes(r,p,n,seed,lo,hi,w0,w1){ // the same spokes every time
   for(let i=0;i<n;i++){const a=i/n*6.28318+rnd()*.04,o=p+(r-p)*(lo+rnd()*(hi-lo)),w=w0+rnd()*(w1-w0);d+=`M${P(p,a-w)}L${P(o,a)}L${P(p,a+w)}Z`}
   return d}
 const irisArt=(r,p,id)=>`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${r}"><stop offset="${p/r*.98}" style="stop-color:color-mix(in oklab,var(--c),var(--paper) 45%)"/><stop offset="${p/r+(1-p/r)*.5}" style="stop-color:var(--c)"/><stop offset="1" style="stop-color:color-mix(in oklab,var(--c),var(--ink) 30%)"/></radialGradient>
-  <circle r="${r}" fill="url(#${id})"/><path d="${spokes(r*.98,p,150,11,.55,1,.004,.009)}" fill="var(--ink)" opacity=".28"/><path d="${spokes(r,p,72,7,.35,.8,.012,.024)}" fill="var(--ink)" opacity=".62"/><path d="${spokes(r,p,48,5,.3,.62,.008,.016)}" fill="var(--white)" opacity=".85"/><circle r="${r}" fill="none" stroke="var(--ink)" stroke-width="${r*.07}"/><circle r="${p*1.03}" fill="var(--ink)"/>`;
+  <circle r="${r}" fill="url(#${id})"/><clipPath id="${id}c"><circle r="${r}"/></clipPath><g clip-path="url(#${id}c)"><image class="threads" x="${-r*1.5}" y="${-r*1.5}" width="${r*3}" height="${r*3}" ${WEAVE?`href="${WEAVE}"`:''} opacity=".6"/></g><path d="${spokes(r*.98,p,150,11,.55,1,.004,.009)}" fill="var(--ink)" opacity=".28"/><path d="${spokes(r,p,72,7,.35,.8,.012,.024)}" fill="var(--ink)" opacity=".62"/><path d="${spokes(r,p,48,5,.3,.62,.008,.016)}" fill="var(--white)" opacity=".85"/><circle r="${r}" fill="none" stroke="var(--ink)" stroke-width="${r*.07}"/><circle class="hole" r="${p*1.03}" fill="var(--ink)"/>`;
 function iris(){const {r,p}=E; $('.eye .iris').innerHTML=irisArt(r,p,'ig'); const u=$('.pupil');u.style.width=u.style.height=p*2+'px';
   $('.eye .glint').innerHTML=`<ellipse cx="${-r*.62}" cy="${-r*.52}" rx="${r*.15}" ry="${r*.085}" transform="rotate(-42 ${-r*.62} ${-r*.52})"/><circle cx="${-r*.78}" cy="${-r*.27}" r="${r*.035}"/>`}
 function drawEye(){
@@ -265,10 +340,11 @@ function drawEye(){
   $('#almond path').setAttribute('d',all);$('.eye .white').setAttribute('d',all);
   const rim=$('.eye.over .rim'),lash=$('.eye.over .lash');rim.setAttribute('d',all);rim.setAttribute('stroke-width',b*.035);lash.setAttribute('d',up);lash.setAttribute('stroke-width',b*.10);const sh=$('.eye.over .shade');sh.setAttribute('d',up);sh.setAttribute('stroke-width',b*.34);$('.eye.over .glint').setAttribute('transform',`translate(${gx} ${gy})`);
   $('.eye .iris').setAttribute('transform',`translate(${gx} ${gy})`);
-  $('.lens').style.clipPath=`path("${all}")`; $('.pupil').style.transform=`translate(${gx-p}px,${gy-p}px)`;
+  $('.lens').style.clipPath=`path("${all}")`; $('.pupil').style.transform=`translate(${gx-p}px,${gy-p}px) scale(${wide})`;$('.eye .hole').setAttribute('r',p*1.03*wide);
+  $('.eye .spill').setAttribute('transform',`translate(${gx} ${gy}) scale(${E.r})`);const on=open*(1-shut);$('.aura').style.opacity=on;$('.stage .fib').style.opacity=.25+.75*on; // the light goes out when the eye shuts
 }
 function look(i,shut=true){ // the eye closes on one video and opens on the next
-  const go=()=>{cur=i;const w=C.works[i];if(!w)return;const v=$('.pupil video');$('#home').style.setProperty('--c',hex(w.color,PALETTE[i%5]));$('#now').textContent=w.title;const e=eyeOf(w);v.classList.toggle('own',!e);v.poster=e?eyePoster(w):posterOf(w);const u=e||srcOf(w);if(u){v.src=u;if(!calm&&eyeOn)run(v)}else v.removeAttribute('src');dirty=true};
+  const go=()=>{cur=i;const w=C.works[i];if(!w)return;const v=$('.pupil video');$('#home').style.setProperty('--c',hex(w.color,PALETTE[i%5]));$('#now').textContent=w.title;const e=eyeOf(w);v.classList.toggle('own',!e);v.poster=e?eyePoster(w):posterOf(w);const u=e||srcOf(w);if(u){v.src=u;if(!calm&&eyeOn)run(v)}else v.removeAttribute('src');dirty=true;const f=$('.stage .fib');if(near.has(f)){paint(f);const s=$('.spot',f);if(s)s.width=0;lamp.moved=true}};
   if(!shut||calm) go(); else blink={t:0,go};
 }
 let last=0;
@@ -276,14 +352,17 @@ function tick(now){
   requestAnimationFrame(tick);
   const dt=Math.min(.1,(now-last)/1000); last=now; if(!E) return;
   const gx=(gaze.tx-gaze.x)*Math.min(1,dt*9),gy=(gaze.ty-gaze.y)*Math.min(1,dt*9);
-  if(Math.abs(gx)+Math.abs(gy)>.0008){gaze.x+=gx;gaze.y+=gy;dirty=true;const s=$('.tabs').style;s.setProperty('--gx',gaze.x.toFixed(3));s.setProperty('--gy',gaze.y.toFixed(3))}
+  if(Math.abs(gx)+Math.abs(gy)>.0008){gaze.x+=gx;gaze.y+=gy;dirty=true;for(const e of $$('.tabs,.pupil2,.peek')){e.style.setProperty('--gx',gaze.x.toFixed(3));e.style.setProperty('--gy',gaze.y.toFixed(3))}}
+  if(Math.abs(wideTo-wide)>.002){wide+=(wideTo-wide)*Math.min(1,dt*7);dirty=true}
+  if(lamp.used&&lamp.moved){const k=Math.min(1,dt*12);lamp.x+=(lamp.tx-lamp.x)*k;lamp.y+=(lamp.ty-lamp.y)*k;lamp.moved=Math.abs(lamp.tx-lamp.x)+Math.abs(lamp.ty-lamp.y)>.6;shine()}
   if(intro<1){intro=Math.min(1,intro+dt/1.1);open=intro<=0?0:1-Math.pow(1-intro,5);dirty=true} // the eye opens once, when you arrive
   else if(blink){blink.t+=dt;if(blink.t<.13)open=1-blink.t/.13*.99;else{if(blink.go){blink.go();blink.go=null}const k=Math.min(1,(blink.t-.13)/.26);open=.01+.99*(1-Math.pow(1-k,3));if(k===1){open=1;blink=null}}dirty=true}
   if(dirty&&eyeOn){dirty=false;drawEye()}
   poses();
 }
 addEventListener('scroll',()=>{const s=$('.stage');if(!s||calm)return;const b=s.getBoundingClientRect(),k=Math.max(0,Math.min(1,(-b.top-b.height*.12)/(b.height*.62)));if(k!==shut){shut=k*k*(3-2*k);dirty=true}},{passive:true}); // and closes as you scroll away
-function poses(){ // light the pose the recording is on
+function poses(){ // light the pose the recording is on, and move the marker along its timeline
+  for(const l of $$('.line')){const v=l._v;if(!v||!v._on||!v.duration||l._drag||v.seeking)continue;const t=v.currentTime;if(t!==l._t){l._t=t;l.style.setProperty('--t',t/v.duration);l.firstElementChild.value=t}}
   for(const s of $$('.poses')){const v=s._v;if(!v||!v._on)continue;const p=s._p,t=v.currentTime;let k=-1;if(t>=p.poses[0]-.03&&t<=p.poses.at(-1)+.25)p.poses.forEach((q,i)=>{if(t>=q-.03)k=i});
     if(k!==s._k){s._k=k;[...s.children].forEach((b,i)=>b.classList.toggle('on',i===k))}}}
 function fitName(){ // one line across the top on wide screens, the largest that fits on small ones
@@ -301,7 +380,7 @@ function blocky(i){ // empty picture slot: a character built from the rig's six 
 const smallEye=(c,i)=>`<svg viewBox="0 0 74 44" aria-hidden="true"><clipPath id="s${i}"><path d="M3 24C18 -4 54 -4 71 20 55 46 20 48 3 24Z"/></clipPath><g clip-path="url(#s${i})"><path fill="var(--white)" d="M0 0h74v44H0z"/><g class="ir"><circle cx="37" cy="22" r="17" fill="${c}"/><circle cx="37" cy="22" r="8" fill="var(--ink)"/></g><path class="up" fill="var(--ink)" d="M-4 -40H78V6C58 -4 18 -4 -4 8Z"/></g><path d="M3 24C18 -4 54 -4 71 20 55 46 20 48 3 24Z" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/></svg>`;
 const TABS=[['games','gamesTab','games'],['track-record','reviewsTab','reviews'],['works','worksTab','works'],['rates','ratesTab','rates'],['about','aboutTab']];
 function render(){
-  seen.disconnect();sized.disconnect();seesEye.disconnect();
+  seen.disconnect();lit.disconnect();near.clear();sized.disconnect();seesEye.disconnect();
   document.body.classList.toggle('editing',editing);
   const st=document.documentElement.style; for(const k in BASE)st.setProperty('--'+k,hex(C[k],BASE[k]));
   document.documentElement.classList.toggle('flat',lum(hex(C.ink,BASE.ink))>70);
@@ -309,39 +388,39 @@ function render(){
   $('#page').innerHTML=`
   <section id="home">
     <h1>${K('name',C.name)}</h1>
-    <div class="stage"><svg class="eye" aria-hidden="true"><clipPath id="almond"><path/></clipPath><path class="white" fill="var(--white)"/><g clip-path="url(#almond)"><g class="iris"></g></g></svg>
+    <div class="stage"><i class="aura" aria-hidden="true"></i>${FIBRES()}<svg class="eye" aria-hidden="true"><radialGradient id="sp"><stop offset=".6" style="stop-color:var(--c);stop-opacity:.75"/><stop offset="1" style="stop-color:var(--c);stop-opacity:0"/></radialGradient><clipPath id="almond"><path/></clipPath><path class="white" fill="var(--white)"/><g clip-path="url(#almond)"><circle class="spill" r="1.65" fill="url(#sp)"/><g class="iris"></g></g></svg>
       <div class="lens"><div class="pupil"><video muted playsinline aria-label="Recording of one of the animations"></video></div></div>
       <svg class="eye over" aria-hidden="true"><g clip-path="url(#almond)"><path class="shade" fill="none" stroke="var(--lid)" opacity=".38"/><g class="glint" fill="var(--white)"></g></g><path class="rim" fill="none" stroke="var(--ink)" stroke-linejoin="round"/><path class="lash" fill="none" stroke="var(--lid)" stroke-linecap="round"/></svg></div>
     <p class="say">${K('statement',C.statement)}</p>
-    <p class="what"><b id="now"></b><a href="#works">See all works</a></p>
+    <p class="what"><b id="now"></b><button id="next">Next animation</button><a href="#works">See all works</a></p>
   </section>
   <nav class="tabs" aria-label="Sections">${TABS.map(([id,k,list],i)=>`<a href="#${id}">${smallEye('var(--accent)',i)}<span>${esc(C[k])}${list?` <i>${C[list].length}</i>`:''}</span></a>`).join('')}</nav>
   <main>
-  <section id="games" class="dark"><h2>${K('gamesTitle',C.gamesTitle)}</h2>
+  <section id="games" class="dark"><div class="fx">${FIBRES("a")}${FIBRES("b")}</div><h2>${K('gamesTitle',C.gamesTitle)}</h2>
     <div class="games">${C.games.map((g,i)=>{const u=!editing&&safeUrl(g.url),pic=/^(data:image\/(jpeg|png|webp)|img\/)/.test(g.image)?`<img alt="" src="${g.image}">`:blocky(i);
       const stats=STATS.filter(([k])=>editing||g[k]).map(([k,word])=>`<li class="${k}"><b>${K(`games.${i}.${k}`,g[k],word)}</b> ${word}</li>`).join('');
-      const inner=`<span class="pic">${pic}</span><div class="info"><p class="role">${K(`games.${i}.role`,g.role)}</p><h3>${K(`games.${i}.name`,g.name)}</h3>${editing||g.about?`<p class="about">${K(`games.${i}.about`,g.about,'What is this game?')}</p>`:''}${stats?`<ul class="stats">${stats}</ul>`:''}${u?'<span class="btn">Play on Roblox</span>':''}</div>`;
+      const inner=`<span class="shot">${pic[1]==="i"?pic.replace("<img","<img class=\"cast\""):""}<span class="pic">${pic}</span></span><div class="info"><p class="role">${K(`games.${i}.role`,g.role)}</p><h3>${K(`games.${i}.name`,g.name)}</h3>${editing||g.about?`<p class="about">${K(`games.${i}.about`,g.about,'What is this game?')}</p>`:''}${stats?`<ul class="stats">${stats}</ul>`:''}${u?'<span class="btn">Play on Roblox</span>':''}</div>`;
       return `<article class="game">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="face">${inner}</div>`}
       ${tools('games',i,`<label>Picture<input type="file" accept="image/*" data-img="games.${i}.image"></label><input type="url" data-u="games.${i}.url" value="${esc(g.url)}" placeholder="https:// link to the game" aria-label="Link to ${esc(g.name)}">`)}</article>`}).join('')}</div>
     <div class="ed"><button data-add="games">Add a game</button></div></section>
-  <section id="track-record"><h2>${K('reviewsTitle',C.reviewsTitle)}</h2>
+  <section id="track-record"><div class="fx">${FIBRES("veins")}</div><h2>${K('reviewsTitle',C.reviewsTitle)}</h2>
     ${C.reviews.map((r,i)=>{const n=Math.max(1,Math.min(5,r.stars|0));return `<figure class="review"><div class="stars" role="img" aria-label="${n} out of 5 stars">${STAR.repeat(n)}</div>
       <blockquote>“${K(`reviews.${i}.text`,r.text)}”</blockquote>
       <figcaption>${editing||r.by?K(`reviews.${i}.by`,r.by,'Who left this review?'):'<mark>Draft</mark> Reviewer to be added'}</figcaption>
       ${tools('reviews',i,`<button data-star="${i}.-1"${n>1?'':' disabled'}>Fewer stars</button><button data-star="${i}.1"${n<5?'':' disabled'}>More stars</button>`)}</figure>`}).join('')}
     <div class="ed"><button data-add="reviews">Add a review</button></div></section>
-  <section id="works"><h2>${K('worksTitle',C.worksTitle)}</h2>
-    <div class="works">${C.works.map((w,i)=>`<article class="work${posesOf(w)?'':' raw'}" id="work-${i}" style="--c:${hex(w.color,PALETTE[i%5])}"><div class="screen"><video data-i="${i}" muted loop playsinline preload="none" poster="${posterOf(w)}" aria-label="${esc(w.title)}"></video></div>
+  <section id="works"><div class="fx"></div><h2>${K('worksTitle',C.worksTitle)}</h2>
+    <div class="works">${C.works.map((w,i)=>`<article class="work${posesOf(w)?'':' raw'}" id="work-${i}" style="--c:${hex(w.color,PALETTE[i%5])}"><div class="screen">${FIBRES()}<video data-i="${i}" muted loop playsinline preload="none" poster="${posterOf(w)}" aria-label="${esc(w.title)}"></video><div class="line"><input type="range" min="0" max="1" step="0.0333" value="0" aria-label="Move through ${esc(w.title)}"></div></div>
       <div class="side"><h3>${K(`works.${i}.title`,w.title)}</h3><p class="note">${K(`works.${i}.note`,w.note,'Describe this work')}</p><div class="ctl"><button class="pp">${PAUSE}</button><button class="fs" aria-label="Watch ${esc(w.title)} full screen">${FULL}</button></div>${posesOf(w)?`<div class="poses" role="group" aria-label="Key poses of ${esc(w.title)}">${posesOf(w).poses.map((t,n,a)=>`<button class="pose" style="background-position:${n/(a.length-1)*100}% 0" aria-label="Show pose ${n+1}"></button>`).join('')}</div>`:''}
       ${tools('works',i,`<label>Color <input type="color" data-c="works.${i}.color" value="${hex(w.color,PALETTE[i%5])}"></label><label>Replace video<input type="file" accept="video/mp4,video/webm" data-video="${i}"></label>`)}</div></article>`).join('')}</div>
     <div class="ed"><label>Add a video<input type="file" accept="video/mp4,video/webm" data-video="new"></label></div></section>
-  <section id="rates"><h2>${K('ratesTitle',C.ratesTitle)}</h2>
+  <section id="rates"><div class="fx">${FIBRES()}</div><h2>${K('ratesTitle',C.ratesTitle)}</h2>
     ${C.rates.map((r,i)=>`<div class="rate"><p><b>${K(`rates.${i}.price`,r.price)}</b> <span class="for">${K(`rates.${i}.detail`,r.detail)}</span></p>${tools('rates',i)}</div>`).join('')}
     <div class="ed"><button data-add="rates">Add a rate</button></div>
     ${links.length&&!editing?`<a class="btn" href="#contact">${esc(C.contactTitle)}</a>`:''}
     <div class="pupil2" aria-hidden="true" style="--c:var(--accent)"><svg viewBox="-200 -200 400 400">${irisArt(196,100,'ig2')}</svg>${eyePoster(C.works[3]||C.works[0]||{})?`<img alt="" src="${eyePoster(C.works[3]||C.works[0])}">`:''}</div></section>
   </main>
-  <footer id="about"><div class="last"><div><h2>${K('aboutTitle',C.aboutTitle)}</h2>
+  <footer id="about"><div class="fx">${FIBRES()}</div><div class="last"><div><h2>${K('aboutTitle',C.aboutTitle)}</h2>
     <div class="facts">${C.facts.map((f,i)=>`<p>${K(`facts.${i}.label`,f.label)}${K(`facts.${i}.value`,f.value)}</p>`).join('')}</div>
     ${links.length?`<h3 id="contact">${K('contactTitle',C.contactTitle)}</h3><div class="links">${links.map((l,i)=>editing?`<div>${K(`links.${i}.label`,l.label)}<div class="ed"><input type="text" class="wide" data-u="links.${i}.url" value="${esc(l.url)}" placeholder="https:// link or a username" aria-label="Link or username for ${esc(l.label)}"><button data-del="links.${i}">Remove</button></div></div>`:safeUrl(l.url)?`<a href="${esc(safeUrl(l.url))}" class="btn" target="_blank" rel="noopener">${esc(l.label)}</a>`:`<p class="handle">${esc(l.label)}: <span>${esc(l.url)}</span> <button data-copy="${esc(l.url)}" aria-label="Copy ${esc(l.label)} username">Copy</button></p>`).join('')}</div>`:''}
     <div class="ed"><button data-add="links">Add a link</button></div></div><div class="peek" aria-hidden="true"><svg viewBox="0 0 74 44" style="--c:var(--accent)"><clipPath id="pk"><path d="M3 24C18 -4 54 -4 71 20 55 46 20 48 3 24Z"/></clipPath><g clip-path="url(#pk)"><path fill="var(--white)" d="M0 0h74v44H0z"/><g class="ir"><g transform="translate(37 22)">${irisArt(18.5,10,'ig3')}</g><ellipse cx="25" cy="13" rx="3" ry="1.700" transform="rotate(-42 25 13)" fill="var(--white)"/></g><path class="up" fill="var(--ink)" d="M-4 -40H78V6C58 -4 18 -4 -4 8Z"/></g><path d="M3 24C18 -4 54 -4 71 20" fill="none" stroke="var(--lid)" stroke-width="3" stroke-linecap="round"/></svg></div></div>
@@ -350,11 +429,18 @@ function render(){
   sized.observe($('.stage')); seesEye.observe($('.stage')); measure(); look(cur,false);
   $$('.work').forEach(a=>{const v=$('video',a),b=$('.pp',a),s=$('.poses',a),ui=()=>{b.innerHTML=v.paused?PLAY:PAUSE;b.setAttribute('aria-label',(v.paused?'Play ':'Pause ')+(v.getAttribute('aria-label')))};
     v.onplay=v.onpause=ui;ui();v.onclick=b.onclick=()=>{if(v.paused){v._held=false;run(v)}else{v._held=true;v.pause()}};
-    $('.fs',a).onclick=()=>(v.requestFullscreen?v.requestFullscreen().catch(()=>{}):v.webkitEnterFullscreen?.()); seen.observe(v);
+    $('.fs',a).onclick=()=>(v.requestFullscreen?v.requestFullscreen().catch(()=>{}):v.webkitEnterFullscreen?.());
+    const l=$('.line',a),r=l.firstElementChild;l._v=v;let to=null,was=false; // drag along the recording, like the timeline in Blender
+    v.onloadedmetadata=()=>{r.max=v.duration;$$('i',l).forEach(x=>x.remove());for(const t of posesOf(C.works[v.dataset.i])?.poses||[]){const k=document.createElement('i');k.style.setProperty('--k',t/v.duration);l.append(k)}l.classList.add('ready')};
+    r.oninput=()=>{if(!l._drag){l._drag=true;was=!v.paused}if(!v.src){const u=srcOf(C.works[v.dataset.i]);if(u)v.src=u}v._held=true;v.pause();to=+r.value;if(v.duration)l.style.setProperty('--t',to/v.duration);if(!v.seeking)v.currentTime=to};
+    v.onseeked=()=>{if(to===null)return;if(Math.abs(v.currentTime-to)>.02)v.currentTime=to;else if(!l._drag)to=null};
+    r.onchange=()=>{l._drag=false;if(was){to=null;v._held=false;run(v)}};
+    seen.observe(v);
     if(s){const p=posesOf(C.works[v.dataset.i]);s._v=v;s._p=p;s.style.setProperty('--strip',`url("${p.strip}")`);let was=false;
       const at=i=>{if(!v.src){const u=srcOf(C.works[v.dataset.i]);if(u)v.src=u}v._held=true;v.pause();v.currentTime=p.poses[i]};
       [...s.children].forEach((b,i)=>{b.onclick=()=>{was=false;at(i)};b.onpointerenter=e=>{if(e.pointerType!=='mouse'||calm)return;if(!v._held)was=true;at(i)}});
       s.onpointerleave=e=>{if(e.pointerType==='mouse'&&was){was=false;v._held=false;run(v)}}}});
+  $$('.fib').forEach(f=>lit.observe(f));if(art.weave)repaint();
   for(const k in BASE)$('#'+k).value=hex(C[k],BASE[k]); $('#theme').value=Object.keys(THEMES).find(n=>THEMES[n][0]===C.ink&&THEMES[n][1]===C.paper&&THEMES[n][2]===C.accent)||''; $('#undo').disabled=!undo.length;
   showEdit(); spy();
 }
@@ -363,11 +449,11 @@ document.addEventListener('click',async e=>{
   try{await navigator.clipboard.writeText(b.dataset.copy);ok=true}catch{}
   const s=getSelection(),r=document.createRange();r.selectNodeContents(b.previousElementSibling);
   if(!ok){s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch{}} // if copying is blocked, the name stays selected
-  b.textContent=ok?'Copied':'Selected';clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent='Copy'},2000)});
+  b.textContent=ok?'Copied':'Selected';if(ok){const p=$('.peek');p?.classList.add('wink');setTimeout(()=>p?.classList.remove('wink'),420)}clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent='Copy'},2000)});
 function spy(){let k=-1;TABS.forEach(([id],i)=>{if($('#'+id)?.getBoundingClientRect().top<innerHeight*.45)k=i});
   if(innerHeight+scrollY>=document.documentElement.scrollHeight-4&&scrollY>9)k=TABS.length-1;
   $$('.tabs a').forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
-addEventListener('scroll',spy,{passive:true});
+addEventListener('scroll',()=>{spy();lamp.moved=true},{passive:true});
 
 /* ---------- Editing ---------- */
 let host=null,canEdit=document.documentElement.dataset.site!=='public'&&(location.protocol==='file:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname));
@@ -387,8 +473,8 @@ document.addEventListener('input',e=>{
   if(typing!==key){mark();typing=key}
   put(key,d.k?t.textContent.replace(/\s+/g,' ').trim():t.value.trim());
   if(d.k==='name')measure();
-  if(d.c){const i=+key.split('.')[1];$('#work-'+i).style.setProperty('--c',t.value);if(i===cur)$('#home').style.setProperty('--c',t.value)}
-  if(t.id in BASE)document.documentElement.style.setProperty('--'+t.id,t.value);
+  if(d.c){const i=+key.split('.')[1];$('#work-'+i).style.setProperty('--c',t.value);if(i===cur)$('#home').style.setProperty('--c',t.value);repaint()}
+  if(t.id in BASE){document.documentElement.style.setProperty('--'+t.id,t.value);repaint()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.k){e.preventDefault();e.target.blur()}});
 const dataUrl=f=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
@@ -451,7 +537,7 @@ $('#save').onclick=async()=>{
   editing=false;redo();
 };
 let loaded=document.readyState!=='loading'; // the videos arrive after the words
-render(); document.fonts?.ready.then(measure); requestAnimationFrame(tick);
+render(); setTimeout(texture,60); document.fonts?.ready.then(measure); requestAnimationFrame(tick);
 if(!loaded) document.addEventListener('DOMContentLoaded',()=>{loaded=true;look(cur,false);$$('.work video').forEach(v=>{if(v._on&&!v.src){const u=srcOf(C.works[v.dataset.i]);if(u){v.src=u;if(!calm)run(v)}}});showEdit()});
 }
 </script>
