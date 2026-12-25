@@ -93,30 +93,27 @@ figcaption{font-size:clamp(19px,1.700vw,25px);font-weight:700}
 mark{background:var(--ink);color:var(--paper);padding:.15em .6em;border-radius:1em;font-weight:700;margin-right:.3em}
 #track-record .ed{justify-content:center}
 
-/* Works: the recording on the left, its key poses beside it. Point at a pose to see that moment. */
+/* Works: the whole recording as it was made, nothing cut off, and its key poses beside it */
 #works{background:var(--panel)}
 .works{display:grid;gap:clamp(72px,9vw,150px);margin-top:clamp(32px,4vw,60px)}
-.work{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px var(--col);align-items:center;scroll-margin-top:110px}
-.screen{grid-column:1/span 6;position:relative;aspect-ratio:1;border-radius:6px 34% 6px 34%;background:var(--ink);overflow:hidden}
-.side{grid-column:7/span 6}
-.work:nth-child(even) .screen{grid-column:7/span 6;order:2;border-radius:34% 6px 34% 6px}
-.work:nth-child(even) .side{grid-column:1/span 6}
-.work.raw .screen{aspect-ratio:auto}
-.screen video{display:block;width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer;mix-blend-mode:lighten}
-.raw .screen video,.flat .screen video,.flat .pupil video,.flat .pose{mix-blend-mode:normal}
-.screen video:fullscreen{object-fit:contain;aspect-ratio:auto;mix-blend-mode:normal}
-.screen button{position:absolute;bottom:18px;width:48px;height:48px;border-radius:50%;background:var(--panel);color:var(--paper);display:grid;place-items:center;transition:background .2s,color .2s}
-.screen button:hover{background:var(--c);color:var(--ink)}
-.screen button svg{width:19px;height:19px}
-.screen .pp{right:74px}.screen .fs{right:18px}
-.work:nth-child(even) .pp{right:auto;left:18px}.work:nth-child(even) .fs{right:auto;left:74px}
-.work h3{font-size:clamp(30px,4.200vw,64px);overflow-wrap:anywhere;text-wrap:balance}
+.work{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px var(--col);align-items:center;scroll-margin-top:110px}
+.screen{grid-column:1/span 8}
+.side{grid-column:9/span 4}
+.work:nth-child(even) .screen{grid-column:5/span 8;order:2}
+.work:nth-child(even) .side{grid-column:1/span 4}
+.screen video{display:block;width:100%;height:auto;cursor:pointer;border-radius:4px;background:var(--ink)}
+.screen video:fullscreen{object-fit:contain;border-radius:0}
+.pupil video.own,.flat .pupil video{mix-blend-mode:normal}
+.ctl{display:flex;gap:8px;margin-top:18px}
+.ctl button{width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;transition:background .2s,color .2s}
+.ctl button:hover{background:var(--c);color:var(--ink)}
+.ctl svg{width:19px;height:19px}
+.work h3{font-size:clamp(28px,3.200vw,52px);overflow-wrap:anywhere;text-wrap:balance}
 .work .note{margin-top:10px;max-width:32em;font-size:clamp(18px,1.350vw,20px)}
-.poses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:clamp(18px,2vw,30px)}
-.pose{position:relative;aspect-ratio:260/352;background-image:var(--strip);background-size:800% 100%;mix-blend-mode:lighten;opacity:.5;transition:opacity .25s cubic-bezier(.16,1,.3,1)}
-.pose::after{content:"";position:absolute;left:50%;bottom:0;width:36px;height:6px;margin-left:-18px;border-radius:3px;background:var(--c);scale:0 1;transition:scale .25s cubic-bezier(.16,1,.3,1)}
-.pose:hover,.pose.on{opacity:1}
-.pose.on::after{scale:1}
+.poses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+.pose{aspect-ratio:8/5;background:var(--strip) 0 0/800% 100%;border-radius:3px;outline:3px solid transparent;transition:outline-color .2s}
+.pose:hover,.pose.on{outline-color:var(--c)}
+.pose:focus-visible{outline-color:var(--paper)}
 
 #rates{background:var(--accent);color:var(--ink);overflow:clip;overflow-clip-margin:var(--arc)}
 #rates h2{font-size:clamp(24px,2.600vw,38px)}
@@ -188,13 +185,14 @@ label:focus-within{outline:3px solid currentColor;outline-offset:2px}
   .last{grid-template-columns:1fr}
   .peek{width:min(74vw,380px);margin:8px auto 0}
 }
-@media(max-width:640px){
-  .work{gap:20px}
+@media(max-width:900px){.poses{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){
+  .work{gap:18px}
   .work:nth-child(n) .screen,.work:nth-child(n) .side{grid-column:1/-1;order:0}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style></head><body>
-<script type="application/json" id="content">{"name": "Beholder Of The Eye", "statement": "Bringing imagination to life, one frame at a time. Welcome to my animation portfolio, where every movement tells a story.", "paper": "#eaf0ff", "ink": "#0c1433", "accent": "#ffb52e", "gamesTab": "Games", "gamesTitle": "Games I contributed to", "games": [{"name": "Dress my room", "about": "An interior management game.", "role": "Contributor", "plays": "3.9M", "likes": "41K", "online": "57", "url": "https://www.roblox.com/games/97346690830559/Dress-my-room", "image": "img/game-1.jpg"}, {"name": "A Very Deep Pool", "about": "A pool roleplay game with big slides and a very deep bottom to reach.", "role": "Contributor", "plays": "61.2M", "likes": "52K", "online": "1", "url": "https://www.roblox.com/games/16539629369/A-Very-Deep-Pool", "image": "img/game-2.jpg"}, {"name": "Avatar Arena", "about": "A PvP arena game where players bend earth, water, fire and air.", "role": "Contributor", "plays": "181K", "likes": "1.3K", "online": "17", "url": "https://www.roblox.com/games/83330133213688/Avatar-Arena", "image": "img/game-3.jpg"}], "reviewsTab": "Track record", "reviewsTitle": "Track record", "reviews": [{"stars": 5, "text": "Made awesome animations for my game", "by": "Vouchez"}], "worksTab": "Works", "worksTitle": "Works", "works": [{"title": "Backflip", "note": "Deep crouch, tight tuck, soft landing.", "color": "#ffb52e", "src": "clips/backflip.mp4", "poster": "clips/backflip-poster.jpg", "strip": "clips/backflip-strip.webp", "poses": [0.08, 0.34, 0.61, 0.91, 1.18, 1.44, 1.74, 2.01]}, {"title": "Anime backflip", "note": "The same flip pushed further, with a higher jump and more hang at the top.", "color": "#7fa8ff", "src": "clips/anime.mp4", "poster": "clips/anime-poster.jpg", "strip": "clips/anime-strip.webp", "poses": [0.08, 0.38, 0.68, 1.01, 1.31, 1.61, 1.94, 2.24]}, {"title": "Spinning back kick", "note": "A full turn on the standing leg, with the heel driving straight through.", "color": "#ffd98a", "src": "clips/backkick.mp4", "poster": "clips/backkick-poster.jpg", "strip": "clips/backkick-strip.webp", "poses": [0.58, 0.78, 0.94, 1.14, 1.31, 1.51, 1.71, 1.88]}, {"title": "Tornado kick", "note": "A 360° jumping kick that lands its hit near the top of the jump.", "color": "#a9c4ff", "src": "clips/tornado.mp4", "poster": "clips/tornado-poster.jpg", "strip": "clips/tornado-strip.webp", "poses": [3.94, 4.18, 4.38, 4.61, 4.81, 5.04, 5.28, 5.48]}, {"title": "540° hook kick", "note": "A turn and a half in the air, hooking the heel through before landing.", "color": "#ff9a5c", "src": "clips/hook540.mp4", "poster": "clips/hook540-poster.jpg", "strip": "clips/hook540-strip.webp", "poses": [5.08, 5.34, 5.58, 5.81, 6.08, 6.34, 6.58, 6.81]}], "ratesTab": "Rates", "ratesTitle": "Rates", "rates": [{"price": "1500 R$", "detail": "for 1 animation depending on complexity"}], "aboutTab": "About", "aboutTitle": "About", "facts": [{"label": "Focus", "value": "Character animation"}, {"label": "Made in", "value": "Blender, Eclipse Animator"}], "contactTitle": "Want a move animated?", "links": [{"label": "Discord", "url": "srijeet_"}, {"label": "Roblox", "url": "https://www.roblox.com/users/4555145192/profile"}, {"label": "X", "url": ""}]}</script>
+<script type="application/json" id="content">{"name": "Beholder Of The Eye", "statement": "Bringing imagination to life, one frame at a time. Welcome to my animation portfolio, where every movement tells a story.", "paper": "#eaf0ff", "ink": "#0c1433", "accent": "#ffb52e", "gamesTab": "Games", "gamesTitle": "Games I contributed to", "games": [{"name": "Dress my room", "about": "An interior management game.", "role": "Contributor", "plays": "3.9M", "likes": "41K", "online": "57", "url": "https://www.roblox.com/games/97346690830559/Dress-my-room", "image": "img/game-1.jpg"}, {"name": "A Very Deep Pool", "about": "A pool roleplay game with big slides and a very deep bottom to reach.", "role": "Contributor", "plays": "61.2M", "likes": "52K", "online": "1", "url": "https://www.roblox.com/games/16539629369/A-Very-Deep-Pool", "image": "img/game-2.jpg"}, {"name": "Avatar Arena", "about": "A PvP arena game where players bend earth, water, fire and air.", "role": "Contributor", "plays": "181K", "likes": "1.3K", "online": "17", "url": "https://www.roblox.com/games/83330133213688/Avatar-Arena", "image": "img/game-3.jpg"}], "reviewsTab": "Track record", "reviewsTitle": "Track record", "reviews": [{"stars": 5, "text": "Made awesome animations for my game", "by": "Vouchez"}], "worksTab": "Works", "worksTitle": "Works", "works": [{"title": "Backflip", "note": "Deep crouch, tight tuck, soft landing.", "color": "#ffb52e", "src": "clips/backflip.mp4", "poster": "clips/backflip-poster.jpg", "eye": "clips/backflip-eye.mp4", "eyePoster": "clips/backflip-eye-poster.jpg", "strip": "clips/backflip-strip.webp", "poses": [4.68, 4.94, 5.21, 5.51, 5.78, 6.04, 6.34, 6.61]}, {"title": "Anime backflip", "note": "The same flip pushed further, with a higher jump and more hang at the top.", "color": "#7fa8ff", "src": "clips/anime.mp4", "poster": "clips/anime-poster.jpg", "eye": "clips/anime-eye.mp4", "eyePoster": "clips/anime-eye-poster.jpg", "strip": "clips/anime-strip.webp", "poses": [0.08, 0.38, 0.68, 1.01, 1.31, 1.61, 1.94, 2.24]}, {"title": "Spinning back kick", "note": "A full turn on the standing leg, with the heel driving straight through.", "color": "#ffd98a", "src": "clips/backkick.mp4", "poster": "clips/backkick-poster.jpg", "eye": "clips/backkick-eye.mp4", "eyePoster": "clips/backkick-eye-poster.jpg", "strip": "clips/backkick-strip.webp", "poses": [0.58, 0.78, 0.94, 1.14, 1.31, 1.51, 1.71, 1.88]}, {"title": "Tornado kick", "note": "A 360° jumping kick that lands its hit near the top of the jump.", "color": "#a9c4ff", "src": "clips/tornado.mp4", "poster": "clips/tornado-poster.jpg", "eye": "clips/tornado-eye.mp4", "eyePoster": "clips/tornado-eye-poster.jpg", "strip": "clips/tornado-strip.webp", "poses": [3.94, 4.18, 4.38, 4.61, 4.81, 5.04, 5.28, 5.48]}, {"title": "540° hook kick", "note": "A turn and a half in the air, hooking the heel through before landing.", "color": "#ff9a5c", "src": "clips/hook540.mp4", "poster": "clips/hook540-poster.jpg", "eye": "clips/hook540-eye.mp4", "eyePoster": "clips/hook540-eye-poster.jpg", "strip": "clips/hook540-strip.webp", "poses": [5.08, 5.34, 5.58, 5.81, 6.08, 6.34, 6.58, 6.81]}], "ratesTab": "Rates", "ratesTitle": "Rates", "rates": [{"price": "1500 R$", "detail": "for 1 animation depending on complexity"}], "aboutTab": "About", "aboutTitle": "About", "facts": [{"label": "Focus", "value": "Character animation"}, {"label": "Made in", "value": "Blender, Eclipse Animator"}], "contactTitle": "Want a move animated?", "links": [{"label": "Discord", "url": "srijeet_"}, {"label": "Roblox", "url": "https://www.roblox.com/users/4555145192/profile"}, {"label": "X", "url": ""}]}</script>
 <script type="application/json" id="posters">{}</script>
 <div id="page"></div>
 <div id="tools" role="region" aria-label="Editing tools"><p id="msg" role="status">Click any text to change it.</p><label>Theme <select id="theme"><option value="">Custom</option><option>Midnight</option><option>Graphite</option><option>Lagoon</option></select></label><label>Background <input type="color" id="ink"></label><label>Text <input type="color" id="paper"></label><label>Accent <input type="color" id="accent"></label><button id="undo">Undo</button><button id="cancel">Cancel</button><button id="save">Save</button></div>
@@ -223,6 +221,7 @@ const PALETTE=THEMES.Midnight[3], BASE={ink:'#0c1433',paper:'#eaf0ff',accent:'#f
 
 /* ---------- Videos ---------- */
 const urls={};
+const eyeOf=w=>/^clips\//.test(w.eye)?w.eye:w.clip&&srcOf({clip:w.clip+'-eye'})||''; // the eye plays its own small version, made for the round pupil
 function srcOf(w){ // built-in videos sit at the end of this file, added ones sit in the content
   if(/^clips\//.test(w.src)) return w.src; // website version: separate files
   const key=w.clip||w.video; if(!key) return '';
@@ -232,10 +231,11 @@ function srcOf(w){ // built-in videos sit at the end of this file, added ones si
   return urls[key];
 }
 const posterOf=w=>/^clips\//.test(w.poster)?w.poster:w.clip&&POSTER[w.clip]?.poster||'';
+const eyePoster=w=>/^clips\//.test(w.eyePoster)?w.eyePoster:w.clip&&POSTER[w.clip]?.eye||'';
 const posesOf=w=>{const p=w.clip&&POSTER[w.clip]||(/^clips\//.test(w.strip)?w:null);return p&&/^(clips\/|data:image\/webp)/.test(p.strip)&&Array.isArray(p.poses)?p:null}; // key poses: one picture of eight, and the second each one happens
 const run=v=>v.play().catch(()=>{});
 const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v._on=e.isIntersecting;
-  if(!v._on)v.pause();else{if(!v.src){const w=C.works[v.dataset.i];const u=w&&srcOf(w);if(u){v.src=u;const p=posesOf(w);if(p)v.currentTime=p.poses[0]}}if(!calm&&!v._held)run(v)}}),{threshold:.2});
+  if(!v._on)v.pause();else{if(!v.src){const w=C.works[v.dataset.i];const u=w&&srcOf(w);if(u)v.src=u}if(!calm&&!v._held)run(v)}}),{threshold:.2});
 
 /* ---------- The eye ---------- */
 let E=null, cur=0, open=calm?1:0, intro=calm?1:-.15, shut=0, blink=null, eyeOn=true, dirty=true;
@@ -268,7 +268,7 @@ function drawEye(){
   $('.lens').style.clipPath=`path("${all}")`; $('.pupil').style.transform=`translate(${gx-p}px,${gy-p}px)`;
 }
 function look(i,shut=true){ // the eye closes on one video and opens on the next
-  const go=()=>{cur=i;const w=C.works[i];if(!w)return;const v=$('.pupil video');$('#home').style.setProperty('--c',hex(w.color,PALETTE[i%5]));$('#now').textContent=w.title;v.poster=posterOf(w);const u=srcOf(w);if(u){v.src=u;if(!calm&&eyeOn)run(v)}else v.removeAttribute('src');dirty=true};
+  const go=()=>{cur=i;const w=C.works[i];if(!w)return;const v=$('.pupil video');$('#home').style.setProperty('--c',hex(w.color,PALETTE[i%5]));$('#now').textContent=w.title;const e=eyeOf(w);v.classList.toggle('own',!e);v.poster=e?eyePoster(w):posterOf(w);const u=e||srcOf(w);if(u){v.src=u;if(!calm&&eyeOn)run(v)}else v.removeAttribute('src');dirty=true};
   if(!shut||calm) go(); else blink={t:0,go};
 }
 let last=0;
@@ -331,15 +331,15 @@ function render(){
       ${tools('reviews',i,`<button data-star="${i}.-1"${n>1?'':' disabled'}>Fewer stars</button><button data-star="${i}.1"${n<5?'':' disabled'}>More stars</button>`)}</figure>`}).join('')}
     <div class="ed"><button data-add="reviews">Add a review</button></div></section>
   <section id="works"><h2>${K('worksTitle',C.worksTitle)}</h2>
-    <div class="works">${C.works.map((w,i)=>`<article class="work${posesOf(w)?'':' raw'}" id="work-${i}" style="--c:${hex(w.color,PALETTE[i%5])}"><div class="screen"><video data-i="${i}" muted loop playsinline preload="none" poster="${posterOf(w)}" aria-label="${esc(w.title)}"></video><button class="pp">${PAUSE}</button><button class="fs" aria-label="Watch ${esc(w.title)} full screen">${FULL}</button></div>
-      <div class="side"><h3>${K(`works.${i}.title`,w.title)}</h3><p class="note">${K(`works.${i}.note`,w.note,'Describe this work')}</p>${posesOf(w)?`<div class="poses" role="group" aria-label="Key poses of ${esc(w.title)}">${posesOf(w).poses.map((t,n,a)=>`<button class="pose" style="background-position:${n/(a.length-1)*100}% 0" aria-label="Show pose ${n+1}"></button>`).join('')}</div>`:''}
+    <div class="works">${C.works.map((w,i)=>`<article class="work${posesOf(w)?'':' raw'}" id="work-${i}" style="--c:${hex(w.color,PALETTE[i%5])}"><div class="screen"><video data-i="${i}" muted loop playsinline preload="none" poster="${posterOf(w)}" aria-label="${esc(w.title)}"></video></div>
+      <div class="side"><h3>${K(`works.${i}.title`,w.title)}</h3><p class="note">${K(`works.${i}.note`,w.note,'Describe this work')}</p><div class="ctl"><button class="pp">${PAUSE}</button><button class="fs" aria-label="Watch ${esc(w.title)} full screen">${FULL}</button></div>${posesOf(w)?`<div class="poses" role="group" aria-label="Key poses of ${esc(w.title)}">${posesOf(w).poses.map((t,n,a)=>`<button class="pose" style="background-position:${n/(a.length-1)*100}% 0" aria-label="Show pose ${n+1}"></button>`).join('')}</div>`:''}
       ${tools('works',i,`<label>Color <input type="color" data-c="works.${i}.color" value="${hex(w.color,PALETTE[i%5])}"></label><label>Replace video<input type="file" accept="video/mp4,video/webm" data-video="${i}"></label>`)}</div></article>`).join('')}</div>
     <div class="ed"><label>Add a video<input type="file" accept="video/mp4,video/webm" data-video="new"></label></div></section>
   <section id="rates"><h2>${K('ratesTitle',C.ratesTitle)}</h2>
     ${C.rates.map((r,i)=>`<div class="rate"><p><b>${K(`rates.${i}.price`,r.price)}</b> <span class="for">${K(`rates.${i}.detail`,r.detail)}</span></p>${tools('rates',i)}</div>`).join('')}
     <div class="ed"><button data-add="rates">Add a rate</button></div>
     ${links.length&&!editing?`<a class="btn" href="#contact">${esc(C.contactTitle)}</a>`:''}
-    <div class="pupil2" aria-hidden="true" style="--c:var(--accent)"><svg viewBox="-200 -200 400 400">${irisArt(196,100,'ig2')}</svg>${posterOf(C.works[3]||C.works[0]||{})?`<img alt="" src="${posterOf(C.works[3]||C.works[0])}">`:''}</div></section>
+    <div class="pupil2" aria-hidden="true" style="--c:var(--accent)"><svg viewBox="-200 -200 400 400">${irisArt(196,100,'ig2')}</svg>${eyePoster(C.works[3]||C.works[0]||{})?`<img alt="" src="${eyePoster(C.works[3]||C.works[0])}">`:''}</div></section>
   </main>
   <footer id="about"><div class="last"><div><h2>${K('aboutTitle',C.aboutTitle)}</h2>
     <div class="facts">${C.facts.map((f,i)=>`<p>${K(`facts.${i}.label`,f.label)}${K(`facts.${i}.value`,f.value)}</p>`).join('')}</div>
@@ -435,7 +435,7 @@ ${S}
 ${SHELL}
 <script id="app">${t('app')}${S}
 <!-- The videos, stored inside the page -->
-${$$('script[id^="clip-"]').filter(s=>C.works.some(w=>'clip-'+w.clip===s.id)).map(s=>`<script type="text/plain" id="${s.id}">${s.textContent}${S}`).join('\n')}
+${$$('script[id^="clip-"]').filter(s=>C.works.some(w=>w.clip&&('clip-'+w.clip===s.id||'clip-'+w.clip+'-eye'===s.id))).map(s=>`<script type="text/plain" id="${s.id}">${s.textContent}${S}`).join('\n')}
 </body></html>`}
 const META=$('meta[name="claude:search"]')?.content||'', FONT=$('link[rel=stylesheet][href*="fonts.googleapis"]')?.getAttribute('href')||'';
 $('#save').onclick=async()=>{
