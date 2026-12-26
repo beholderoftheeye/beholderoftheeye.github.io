@@ -67,7 +67,7 @@ h1{position:absolute;z-index:3;left:var(--pad);top:clamp(12px,1.800vw,24px);whit
 /* Sections: each one rises over the last with the curve of an eyelid */
 :root{--arc:clamp(26px,6vw,96px);--gap:clamp(64px,8vw,128px);--col:clamp(18px,2.600vw,40px)}
 main>section,footer{position:relative;padding:var(--gap) var(--pad) calc(var(--gap) + var(--arc));background:var(--ink)}
-.arc{position:absolute;left:0;right:0;bottom:calc(100% - 3px);height:var(--arc);transform-origin:50% 100%;will-change:transform;background:inherit;border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none}
+.arc{position:absolute;z-index:-2;left:0;right:0;bottom:calc(100% - 3px);height:var(--arc);transform-origin:50% 100%;will-change:transform;background:inherit;border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none}
 main>section+section,footer{padding-top:clamp(36px,4.500vw,72px)}
 h2{font-size:clamp(38px,6.600vw,96px);max-width:9.500em;text-wrap:balance}
 p{text-wrap:pretty}
@@ -152,15 +152,15 @@ mark{background:var(--ink);color:var(--paper);padding:.15em .6em;border-radius:1
 .pose:hover,.pose.on{outline-color:var(--c)}
 .pose:focus-visible{outline-color:var(--paper)}
 
-#rates{background:var(--accent);color:var(--ink);overflow:clip;overflow-clip-margin:var(--arc)}
+#rates{background:var(--accent);color:var(--ink);}
 #rates h2{font-size:clamp(24px,2.600vw,38px)}
 #rates .fib{--f:var(--ink);--hot:var(--paper);--s:max(150vw,1500px);--x:calc(100% - 8.500vw);--o:.3}
-#rates>*:not(.pupil2):not(.fx){position:relative;z-index:1}
+#rates>*:not(.arc):not(.fx){position:relative;z-index:1}
 .rate{margin-top:clamp(16px,2vw,30px)}
 .rate b{display:block;font:400 clamp(60px,10.500vw,176px)/1 "Dela Gothic One",sans-serif;white-space:nowrap}
 .rate .for{display:block;margin-top:.5em;font-size:clamp(21px,2.200vw,34px);font-weight:700;line-height:1.25;max-width:20em}
 #rates .btn{margin-top:clamp(24px,3vw,44px);background:var(--ink);color:var(--paper)}
-.pupil2{position:absolute;right:-7vw;top:50%;width:min(31vw,520px);aspect-ratio:1;translate:0 -50%}
+.pupil2{position:absolute;right:-7vw;top:calc(50% + var(--arc)/2);width:min(31vw,520px);aspect-ratio:1;translate:0 -50%}
 .pupil2 svg{position:absolute;inset:-28%;width:156%;height:156%;overflow:visible}
 .pupil2 .hole{transition:scale .6s cubic-bezier(.16,1,.3,1)}
 #rates:has(.btn:hover) .pupil2 .hole{scale:1.3}
@@ -488,7 +488,7 @@ function blocky(i){ // empty picture slot: a character built from the rig's six 
   const c=k=>PALETTE[(i+k)%5];
   return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g transform="translate(200 300) rotate(${[-9,0,9][i%3]})"><path fill="${c(0)}" d="M-60-190H60V-60H-60z"/><path fill="${c(1)}" d="M-122-190h58v130h-58z"/><path fill="${c(2)}" d="M64-190h58v130H64z"/><path fill="${c(3)}" d="M-60-56h58V60h-58z"/><path fill="${c(4)}" d="M2-56h58V60H2z"/><rect x="-36" y="-266" width="72" height="72" rx="16" fill="#fff6f4"/><path d="M-13-244v14M13-244v14M-18-220q18 16 36 0" stroke="#131313" stroke-width="5" stroke-linecap="round" fill="none"/></g></svg>`}
 const smallEye=(c,i)=>`<svg viewBox="0 0 74 44" aria-hidden="true"><clipPath id="s${i}"><path d="M3 24C18 -4 54 -4 71 20 55 46 20 48 3 24Z"/></clipPath><g clip-path="url(#s${i})"><path fill="var(--white)" d="M0 0h74v44H0z"/><g class="ir"><circle cx="37" cy="22" r="17" fill="${c}"/><circle cx="37" cy="22" r="8" fill="var(--ink)"/></g><path class="up" fill="var(--ink)" d="M-4 -40H78V6C58 -4 18 -4 -4 8Z"/></g><path d="M3 24C18 -4 54 -4 71 20 55 46 20 48 3 24Z" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/></svg>`;
-const TABS=[['games','gamesTab','games'],['track-record','reviewsTab','reviews'],['works','worksTab','works'],['rates','ratesTab','rates'],['about','aboutTab']];
+const TABS=[['works','worksTab','works'],['games','gamesTab','games'],['track-record','reviewsTab','reviews'],['rates','ratesTab','rates'],['about','aboutTab']];
 function render(){
   seen.disconnect();lit.disconnect();near.clear();sized.disconnect();seesEye.disconnect();
   document.body.classList.toggle('editing',editing);document.documentElement.classList.toggle('motion',moves());
@@ -506,7 +506,13 @@ function render(){
   </section>
   <nav class="tabs" aria-label="Sections">${TABS.map(([id,k,list],i)=>`<a href="#${id}">${smallEye('var(--accent)',i)}<span>${esc(C[k])}${list?` <i>${C[list].length}</i>`:''}</span></a>`).join('')}<i class="bar"></i></nav>
   <main>
-  <section id="games" class="dark"><div class="fx">${FIBRES("a")}${FIBRES("b")}</div><h2 data-in>${L('gamesTitle',C.gamesTitle)}</h2>
+  <section id="works"><div class="fx"></div><h2 data-in>${L('worksTitle',C.worksTitle)}</h2>
+    ${moves()&&C.works.length?`<div class="band" aria-hidden="true">${[1,-1].map(d=>`<div class="run" data-dir="${d}">${[0,1].map(()=>`<div>${[0,1].map(()=>(d>0?C.works:[...C.works].reverse()).map(w=>`<span style="--c:${hex(w.color,PALETTE[C.works.indexOf(w)%5])}">${d>0?`<b>${esc(w.title)}</b>`:''}${reel(w)}</span>`).join('')).join('')}</div>`).join('')}</div>`).join('')}</div>`:''}
+    <div class="works">${C.works.map((w,i)=>`<article class="work${posesOf(w)?'':' raw'}" id="work-${i}" style="--c:${hex(w.color,PALETTE[i%5])}"><div class="screen">${FIBRES()}<div class="tilt"><video data-i="${i}" muted loop playsinline preload="none" poster="${posterOf(w)}" aria-label="${esc(w.title)}"></video></div><div class="line"><input type="range" min="0" max="1" step="0.0333" value="0" aria-label="Move through ${esc(w.title)}"></div></div>
+      <div class="side"><h3 data-in>${L(`works.${i}.title`,w.title)}</h3><p class="note">${K(`works.${i}.note`,w.note,'Describe this work')}</p><div class="ctl"><button class="pp">${PAUSE}</button><button class="fs" aria-label="Watch ${esc(w.title)} full screen">${FULL}</button></div>${posesOf(w)?`<div class="poses" data-in role="group" aria-label="Key poses of ${esc(w.title)}">${posesOf(w).poses.map((t,n,a)=>`<button class="pose" style="--i:${n};background-position:${n/(a.length-1)*100}% 0" aria-label="Show pose ${n+1}"></button>`).join('')}</div>`:''}
+      ${tools('works',i,`<label>Color <input type="color" data-c="works.${i}.color" value="${hex(w.color,PALETTE[i%5])}"></label><label>Replace video<input type="file" accept="video/mp4,video/webm" data-video="${i}"></label>`)}</div></article>`).join('')}</div>
+    <div class="ed"><label>Add a video<input type="file" accept="video/mp4,video/webm" data-video="new"></label></div></section>
+  <section id="games" class="dark"><i class="arc"></i><div class="fx">${FIBRES("a")}${FIBRES("b")}</div><h2 data-in>${L('gamesTitle',C.gamesTitle)}</h2>
     <div class="games">${C.games.map((g,i)=>{const u=!editing&&safeUrl(g.url),pic=/^(data:image\/(jpeg|png|webp)|img\/)/.test(g.image)?`<img alt="" src="${g.image}">`:blocky(i);
       const stats=STATS.filter(([k])=>editing||g[k]).map(([k,word])=>`<li class="${k}" data-in><b data-count>${K(`games.${i}.${k}`,g[k],word)}</b> ${word}</li>`).join('');
       const inner=`<span class="shot" data-in>${pic[1]==="i"?pic.replace("<img","<img class=\"cast\""):""}<span class="pic">${pic}</span></span><div class="info"><h3 data-in>${L(`games.${i}.name`,g.name)}</h3><p class="role">${K(`games.${i}.role`,g.role)}</p>${editing||g.about?`<p class="about">${K(`games.${i}.about`,g.about,'What is this game?')}</p>`:''}${stats?`<ul class="stats">${stats}</ul>`:''}${u?'<span class="btn">Play on Roblox</span>':''}</div>`;
@@ -519,17 +525,11 @@ function render(){
       <figcaption>${editing||r.by?K(`reviews.${i}.by`,r.by,'Who left this review?'):'<mark>Draft</mark> Reviewer to be added'}</figcaption>
       ${tools('reviews',i,`<button data-star="${i}.-1"${n>1?'':' disabled'}>Fewer stars</button><button data-star="${i}.1"${n<5?'':' disabled'}>More stars</button>`)}</figure>`}).join('')}
     <div class="ed"><button data-add="reviews">Add a review</button></div></section>
-  <section id="works"><i class="arc"></i><div class="fx"></div><h2 data-in>${L('worksTitle',C.worksTitle)}</h2>
-    ${moves()&&C.works.length?`<div class="band" aria-hidden="true">${[1,-1].map(d=>`<div class="run" data-dir="${d}">${[0,1].map(()=>`<div>${[0,1].map(()=>(d>0?C.works:[...C.works].reverse()).map(w=>`<span style="--c:${hex(w.color,PALETTE[C.works.indexOf(w)%5])}">${d>0?`<b>${esc(w.title)}</b>`:''}${reel(w)}</span>`).join('')).join('')}</div>`).join('')}</div>`).join('')}</div>`:''}
-    <div class="works">${C.works.map((w,i)=>`<article class="work${posesOf(w)?'':' raw'}" id="work-${i}" style="--c:${hex(w.color,PALETTE[i%5])}"><div class="screen">${FIBRES()}<div class="tilt"><video data-i="${i}" muted loop playsinline preload="none" poster="${posterOf(w)}" aria-label="${esc(w.title)}"></video></div><div class="line"><input type="range" min="0" max="1" step="0.0333" value="0" aria-label="Move through ${esc(w.title)}"></div></div>
-      <div class="side"><h3 data-in>${L(`works.${i}.title`,w.title)}</h3><p class="note">${K(`works.${i}.note`,w.note,'Describe this work')}</p><div class="ctl"><button class="pp">${PAUSE}</button><button class="fs" aria-label="Watch ${esc(w.title)} full screen">${FULL}</button></div>${posesOf(w)?`<div class="poses" data-in role="group" aria-label="Key poses of ${esc(w.title)}">${posesOf(w).poses.map((t,n,a)=>`<button class="pose" style="--i:${n};background-position:${n/(a.length-1)*100}% 0" aria-label="Show pose ${n+1}"></button>`).join('')}</div>`:''}
-      ${tools('works',i,`<label>Color <input type="color" data-c="works.${i}.color" value="${hex(w.color,PALETTE[i%5])}"></label><label>Replace video<input type="file" accept="video/mp4,video/webm" data-video="${i}"></label>`)}</div></article>`).join('')}</div>
-    <div class="ed"><label>Add a video<input type="file" accept="video/mp4,video/webm" data-video="new"></label></div></section>
-  <section id="rates"><i class="arc"></i><div class="fx">${FIBRES()}</div><h2>${K('ratesTitle',C.ratesTitle)}</h2>
+  <section id="rates"><i class="arc"></i><div class="fx">${FIBRES()}<div class="pupil2" aria-hidden="true" style="--c:var(--accent)"><svg viewBox="-200 -200 400 400">${irisArt(196,100,'ig2')}</svg>${eyePoster(C.works[3]||C.works[0]||{})?`<img alt="" src="${eyePoster(C.works[3]||C.works[0])}">`:''}</div></div><h2>${K('ratesTitle',C.ratesTitle)}</h2>
     ${C.rates.map((r,i)=>`<div class="rate" data-in><p><b data-count>${K(`rates.${i}.price`,r.price)}</b> <span class="for">${K(`rates.${i}.detail`,r.detail)}</span></p>${tools('rates',i)}</div>`).join('')}
     <div class="ed"><button data-add="rates">Add a rate</button></div>
     ${links.length&&!editing?`<a class="btn" href="#contact">${esc(C.contactTitle)}</a>`:''}
-    <div class="pupil2" aria-hidden="true" style="--c:var(--accent)"><svg viewBox="-200 -200 400 400">${irisArt(196,100,'ig2')}</svg>${eyePoster(C.works[3]||C.works[0]||{})?`<img alt="" src="${eyePoster(C.works[3]||C.works[0])}">`:''}</div></section>
+    </section>
   </main>
   <footer id="about"><i class="arc"></i><div class="fx">${FIBRES()}</div><div class="last"><div><h2 data-in>${L('aboutTitle',C.aboutTitle)}</h2>
     <div class="facts">${C.facts.map((f,i)=>`<p>${K(`facts.${i}.label`,f.label)}${K(`facts.${i}.value`,f.value)}</p>`).join('')}</div>
