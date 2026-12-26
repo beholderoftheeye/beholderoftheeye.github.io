@@ -67,7 +67,7 @@ h1{position:absolute;z-index:3;left:var(--pad);top:clamp(12px,1.800vw,24px);whit
 /* Sections: each one rises over the last with the curve of an eyelid */
 :root{--arc:clamp(26px,6vw,96px);--gap:clamp(64px,8vw,128px);--col:clamp(18px,2.600vw,40px)}
 main>section,footer{position:relative;padding:var(--gap) var(--pad) calc(var(--gap) + var(--arc));background:var(--ink)}
-main>section+section::before,footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:var(--arc);background:inherit;border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none}
+.arc{position:absolute;left:0;right:0;bottom:calc(100% - 3px);height:var(--arc);transform-origin:50% 100%;will-change:transform;background:inherit;border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none}
 main>section+section,footer{padding-top:clamp(36px,4.500vw,72px)}
 h2{font-size:clamp(38px,6.600vw,96px);max-width:9.500em;text-wrap:balance}
 p{text-wrap:pretty}
@@ -81,10 +81,11 @@ p{text-wrap:pretty}
 .game:only-child,.game:nth-child(3n+1):last-child{grid-column:span 12}
 .pic{position:relative;aspect-ratio:4/3;display:block;overflow:hidden;border-radius:6px 34% 6px 34%;background:var(--panel);transition:border-radius .6s cubic-bezier(.16,1,.3,1)}
 .game:nth-child(3n+2) .pic{aspect-ratio:1}
+.motion .pic img{scale:1.12}
 .pic img,.pic svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .8s cubic-bezier(.16,1,.3,1)}
 .game>a,.game>.face{display:block;text-decoration:none}
 .game a:hover .pic,.game a:focus-visible .pic{border-radius:34% 6px 34% 6px}
-.game a:hover .pic img{scale:1.04}
+.game a:hover .pic img{scale:1.2}
 .shot{display:block;position:relative;isolation:isolate}
 .cast{position:absolute;inset:6% 4% -5%;width:92%;height:99%;object-fit:cover;z-index:-1;filter:blur(38px) saturate(1.5);opacity:.5;transition:opacity .5s}
 .game a:hover .cast{opacity:.95}
@@ -98,7 +99,7 @@ p{text-wrap:pretty}
 .stats li{display:flex;align-items:baseline;gap:.4em}
 .stats .plays{flex:1 0 100%;color:var(--accent)}
 .stats .plays b{font:400 clamp(40px,5vw,76px)/1 "Dela Gothic One",sans-serif}
-.game .role{display:inline-block;margin-bottom:12px;padding:.2em .85em;border-radius:1em;background:var(--lid);font-weight:700}
+.game .role{margin-top:8px;font-weight:700}
 @media(min-width:901px){
   .game:nth-child(3n)>a,.game:nth-child(3n)>.face,.game:nth-child(3n+1):last-child>a,.game:nth-child(3n+1):last-child>.face{display:grid;grid-template-columns:7fr 5fr;gap:var(--col);align-items:center}
   .game:nth-child(3n) .pic,.game:nth-child(3n+1):last-child .pic{aspect-ratio:16/10}
@@ -190,6 +191,58 @@ footer h3{font-size:clamp(40px,6.600vw,96px);margin-top:clamp(56px,7vw,110px);ma
 .handle button{min-height:48px;min-width:5.800em;margin-left:.5em;padding:0 18px;border-radius:24px;background:var(--ink);color:var(--paper);font-size:17px;font-weight:700}
 .end{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:clamp(48px,6vw,96px);min-height:44px}
 .end button{min-height:44px;text-decoration:underline;text-underline-offset:.2em}
+
+/* Motion. Letters land with squash and stretch, the way an animator would do it */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wd{display:inline-block;white-space:nowrap}
+.ch{display:inline-block;transform-origin:50% 0}
+@keyframes land{0%{opacity:0;transform:translateY(-1.300em) scale(.8,1.5);transform-origin:50% 100%}45%{opacity:1;transform:translateY(0) scale(.92,1.15);transform-origin:50% 100%}60%{transform:scale(1.18,.62);transform-origin:50% 100%}78%{transform:translateY(-.12em) scale(.96,1.08);transform-origin:50% 100%}100%{transform:none;transform-origin:50% 100%}}
+.motion h1 .ch{animation:land .85s calc(.35s + var(--i)*48ms) cubic-bezier(.4,0,.3,1) backwards}
+h1 .fit .ch{animation:none!important}
+.motion [data-in]:not(.in) .ch{opacity:0}
+.motion [data-in].in .ch{animation:land .72s calc(var(--i)*26ms) cubic-bezier(.4,0,.3,1) backwards}
+.tabs .bar{display:block;min-width:0;margin:0;border-radius:0;padding:0;position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent);transform:scaleX(0);will-change:transform;transform-origin:0 50%}
+.tabs .shut .up,.crowd .shut .up{transform:translateY(40px)!important;transition-duration:.08s}
+#dust,.motion .fib canvas:first-child,.motion .pic img,.motion .shot .pic{will-change:transform}
+.motion .pic img{will-change:translate}
+#dust{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none}
+.editing #dust,html:not(.motion) #dust,.lite #dust{display:none}
+.motion .shot .pic{clip-path:circle(0 at 50% 50%);transition:clip-path 1.2s cubic-bezier(.16,1,.3,1),border-radius .6s cubic-bezier(.16,1,.3,1)}
+.motion .shot.in .pic{clip-path:circle(75% at 50% 50%)}
+.motion .shot:not(.in) .cast{opacity:0}
+[data-count]{display:inline-block;font-variant-numeric:tabular-nums}
+.rate b[data-count]{display:block}
+.stats .plays b{display:inline-block}
+@keyframes pop{0%{opacity:0;transform:scale(0) rotate(-216deg)}60%{opacity:1;transform:scale(1.35) rotate(18deg)}100%{transform:none}}
+.motion .stars:not(.in) svg{opacity:0}
+.motion .stars.in svg{animation:pop .7s calc(var(--i)*110ms) cubic-bezier(.3,.7,.3,1) backwards}
+.say-w{display:inline-block}
+.band{margin:clamp(24px,3vw,44px) calc(var(--pad)*-1) 0;overflow:hidden;padding:10px 0}
+.run{display:flex;width:max-content;will-change:transform}
+.run>div{display:flex;flex:none}
+.run span[style]{display:flex;align-items:center;gap:.3em;padding-right:.3em;font:400 clamp(44px,7.600vw,118px)/1.15 "Dela Gothic One",sans-serif;color:var(--c);white-space:nowrap}
+.run b{font-weight:400}
+.run[data-dir="-1"]{margin-top:12px}
+.run[data-dir="-1"] span[style]{padding-right:12px;font-size:clamp(70px,9.500vw,150px)}
+.reel{display:block;overflow:hidden;height:.82em;aspect-ratio:8/5;border-radius:4px;flex:none}
+.reel img{display:block;width:800%;height:100%;animation:reel 1.200s steps(8) infinite}
+@keyframes reel{to{transform:translateX(-100%)}}
+.motion .tilt{will-change:transform}
+@keyframes deal{0%{opacity:0;transform:translate(var(--from,-70%),-40%) rotate(-16deg) scale(.4)}65%{opacity:1;transform:translate(0,0) rotate(2.500deg) scale(1.08)}100%{transform:none}}
+.work:nth-child(even) .poses{--from:120%}
+.motion .poses:not(.in) .pose{opacity:0}
+.motion .poses.in .pose{animation:deal .75s calc(var(--i)*70ms) cubic-bezier(.2,.8,.3,1) backwards}
+.pose{transition:outline-color .2s,scale .25s cubic-bezier(.16,1,.3,1)}
+.motion .pose.on{scale:1.07;z-index:1;position:relative}
+.btn,.ctl button{transition:border-radius .35s cubic-bezier(.16,1,.3,1),background .2s,color .2s,box-shadow .3s,translate .35s cubic-bezier(.16,1,.3,1)}
+.shut .up{fill:var(--lid)}
+.crowd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:clamp(48px,7vw,110px)}
+.crowd>div{flex:var(--w) 1 0;transition:transform .7s calc(var(--i)*60ms) cubic-bezier(.16,1,.3,1)}
+.crowd:not(.in)>div{transform:scaleY(.04)}
+.crowd svg{display:block;width:100%;height:auto;overflow:visible}
+.crowd .ir{transform:translate(calc(var(--gx,0)*5px),calc(var(--gy,0)*2px))}
+.crowd .up{transform:translateY(-4px);transition:transform .16s}
+@media(max-width:900px){.crowd>div:nth-child(n+8){display:none}}
 
 /* Editing */
 .ed{display:none}
@@ -300,7 +353,7 @@ function shine(){ // the patch under your pointer glows
   for(const f of near){const s=f.lastElementChild,im=art[f.classList.contains('veins')?'veins':'weave'];if(!im||!s.classList.contains('spot'))continue;const b=f.getBoundingClientRect(),h=SPOT/2,X=lamp.x-b.left,Y=lamp.y-b.top;
     if(X<-h||Y<-h||X>b.width+h||Y>b.height+h||b.bottom<0||b.top>innerHeight){if(s.width)s.width=0;continue}
     if(s.width!==SPOT){s.width=s.height=SPOT;s._c=getComputedStyle(s).color}
-    const x=s.getContext('2d');x.globalCompositeOperation='copy';x.drawImage(im,h-X,h-Y,b.width,b.height);x.globalCompositeOperation='source-in';
+    const x=s.getContext('2d');x.globalCompositeOperation='copy';const w=f.offsetWidth,q=f.offsetHeight;x.setTransform(1,0,0,1,0,0);if(f._a){x.translate(h-X+w/2,h-Y+q/2);x.rotate(f._a);x.drawImage(im,-w/2,-q/2,w,q);x.setTransform(1,0,0,1,0,0)}else x.drawImage(im,h-X,h-Y,w,q);x.globalCompositeOperation='source-in';
     const g=x.createRadialGradient(h,h,0,h,h,h);g.addColorStop(0,'#fff');g.addColorStop(1,'#fff0');x.fillStyle=s._c;x.fillRect(0,0,SPOT,SPOT);x.globalCompositeOperation='destination-in';x.fillStyle=g;x.fillRect(0,0,SPOT,SPOT);s.style.transform=`translate(${X-h}px,${Y-h}px)`}}
 function repaint(){near.forEach(paint);$$('.spot').forEach(s=>{s.width=0});lamp.moved=true}
 async function texture(){document.documentElement.style.setProperty('--grain',`url("${grain(160)}")`);
@@ -344,7 +397,7 @@ function drawEye(){
   $('.eye .spill').setAttribute('transform',`translate(${gx} ${gy}) scale(${E.r})`);const on=open*(1-shut);$('.aura').style.opacity=on;$('.stage .fib').style.opacity=.25+.75*on; // the light goes out when the eye shuts
 }
 function look(i,shut=true){ // the eye closes on one video and opens on the next
-  const go=()=>{cur=i;const w=C.works[i];if(!w)return;const v=$('.pupil video');$('#home').style.setProperty('--c',hex(w.color,PALETTE[i%5]));$('#now').textContent=w.title;const e=eyeOf(w);v.classList.toggle('own',!e);v.poster=e?eyePoster(w):posterOf(w);const u=e||srcOf(w);if(u){v.src=u;if(!calm&&eyeOn)run(v)}else v.removeAttribute('src');dirty=true;const f=$('.stage .fib');if(near.has(f)){paint(f);const s=$('.spot',f);if(s)s.width=0;lamp.moved=true}};
+  const go=()=>{cur=i;const w=C.works[i];if(!w)return;const v=$('.pupil video');$('#home').style.setProperty('--c',hex(w.color,PALETTE[i%5]));const nm=$('#now'),was=nm.textContent;nm.textContent=w.title;if(!calm&&was&&was!==w.title)nm.animate([{translate:'0 70%',scale:'1 .4',opacity:0},{translate:'0 -8%',scale:'1 1.12',opacity:1,offset:.6},{translate:'0',scale:'1 1',opacity:1}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'});const e=eyeOf(w);v.classList.toggle('own',!e);v.poster=e?eyePoster(w):posterOf(w);const u=e||srcOf(w);if(u){v.src=u;if(!calm&&eyeOn)run(v)}else v.removeAttribute('src');dirty=true;const f=$('.stage .fib');if(near.has(f)){paint(f);const s=$('.spot',f);if(s)s.width=0;lamp.moved=true}};
   if(!shut||calm) go(); else blink={t:0,go};
 }
 let last=0;
@@ -358,7 +411,7 @@ function tick(now){
   if(intro<1){intro=Math.min(1,intro+dt/1.1);open=intro<=0?0:1-Math.pow(1-intro,5);dirty=true} // the eye opens once, when you arrive
   else if(blink){blink.t+=dt;if(blink.t<.13)open=1-blink.t/.13*.99;else{if(blink.go){blink.go();blink.go=null}const k=Math.min(1,(blink.t-.13)/.26);open=.01+.99*(1-Math.pow(1-k,3));if(k===1){open=1;blink=null}}dirty=true}
   if(dirty&&eyeOn){dirty=false;drawEye()}
-  poses();
+  poses(); move(now,dt);
 }
 addEventListener('scroll',()=>{const s=$('.stage');if(!s||calm)return;const b=s.getBoundingClientRect(),k=Math.max(0,Math.min(1,(-b.top-b.height*.12)/(b.height*.62)));if(k!==shut){shut=k*k*(3-2*k);dirty=true}},{passive:true}); // and closes as you scroll away
 function poses(){ // light the pose the recording is on, and move the marker along its timeline
@@ -368,11 +421,66 @@ function poses(){ // light the pose the recording is on, and move the marker alo
 function fitName(){ // one line across the top on wide screens, the largest that fits on small ones
   const h=$('h1'),s=h&&h.firstElementChild;if(!s)return;const wide=innerWidth>900,W=$('#home').clientWidth-h.offsetLeft*2,H=wide?innerHeight*.14:130;
   s.style.display='inline-block';s.style.maxWidth=wide?'none':W+'px';
-  let a=12,b=300;while(b-a>.5){const m=(a+b)/2;s.style.fontSize=m+'px';s.scrollWidth<=W+1&&s.offsetWidth<=W+1&&s.offsetHeight<=H?a=m:b=m}s.style.fontSize=a+'px'}
+  let a=12,b=300;s.classList.add('fit');while(b-a>.5){const m=(a+b)/2;s.style.fontSize=m+'px';s.scrollWidth<=W+1&&s.offsetWidth<=W+1&&s.offsetHeight<=H?a=m:b=m}s.style.fontSize=a+'px';s.classList.remove('fit')}
+
+/* ---------- Motion ---------- */
+const HOVER=matchMedia('(hover:hover)').matches, clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+let M=null, speed=0, lastY=scrollY, idle=0, nextLook=0, nextBlink=0, turn=0;
+const arrive=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;arrive.unobserve(e.target);e.target.classList.add('in');$$('[data-count]',e.target).forEach(count)}),{threshold:.25,rootMargin:'0px 0px -7% 0px'});
+function count(el){ // numbers run up to their real value
+  const full=el.textContent,m=full.match(/^([\d.,]+)(.*)$/s);if(!m||!moves())return;const goal=parseFloat(m[1].replace(/,/g,'')),d=(m[1].split('.')[1]||'').length,comma=m[1].includes(','),t0=performance.now();if(!goal)return;
+  el.style.minWidth=el.offsetWidth+'px';(function step(t){const k=clamp((t-t0)/1500),v=goal*(1-Math.pow(1-k,4));if(k<1){el.textContent=(comma?Math.round(v).toLocaleString('en-US'):v.toFixed(d))+m[2];requestAnimationFrame(step)}else{el.textContent=full;el.style.minWidth=''}})(t0)}
+function stageMotion(){arrive.disconnect();M=null;if(!moves())return;$$('[data-in]').forEach(e=>arrive.observe(e));
+  M={bar:$('.tabs .bar'),arcs:$$('.arc'),runs:$$('.run').map(e=>({e,x:0,d:+e.dataset.dir,w:0})),tilts:$$('.work').map(w=>({w,e:$('.tilt',w),rx:0,ry:0,k:-1})),shots:$$('.shot').map(e=>({e,p:$('.pic',e),i:$('.pic img',e),rx:0,ry:0})),quotes:$$('blockquote').map(e=>({e,w:$$('.say-w',e),k:0})),eyes:$$('.crowd svg'),tabEyes:$$('.tabs svg'),chars:$$('h1 .ch').map(e=>({e,s:0}))};
+  measureMotion()}
+function measureMotion(){if(!M)return;for(const r of M.runs)r.w=r.e.firstElementChild.offsetWidth;const y=scrollY;for(const c of M.chars){c.e.style.transform='';}for(const c of M.chars){let x=0,t=0,n=c.e;while(n){x+=n.offsetLeft;t+=n.offsetTop;n=n.offsetParent}c.x=x+c.e.offsetWidth/2;c.y=t+c.e.offsetHeight/2}}
+addEventListener('resize',()=>measureMotion());
+function move(now,dt){
+  if(!M)return; const H=innerHeight,W=innerWidth,y=scrollY;
+  const v=dt?(y-lastY)/dt:0;lastY=y;speed+=(clamp(v,-4000,4000)-speed)*Math.min(1,dt*8);if(Math.abs(speed)<2)speed=0;
+  // read every position first, then write
+  const T=M.tilts.map(t=>t.w.getBoundingClientRect()),G=M.shots.map(s=>s.e.getBoundingClientRect()),Q=M.quotes.map(q=>q.k<1?q.e.getBoundingClientRect():null),R=M.runs.map(r=>r.e.parentNode.getBoundingClientRect()),crowd=M.eyes[0]&&M.eyes[0].closest('.crowd').getBoundingClientRect(),E2=crowd&&crowd.top<H&&crowd.bottom>0?M.eyes.map(e=>e.getBoundingClientRect()):null;
+  const total=document.documentElement.scrollHeight-H; const p=clamp(y/total).toFixed(4);if(p!==M.p){M.p=p;M.bar.style.transform=`scaleX(${p})`}
+  const flex=(1+clamp(Math.abs(speed)/2600,0,.75)).toFixed(3);if(flex!==M.flex){M.flex=flex;M.arcs.forEach(e=>e.style.transform=flex==='1.000'?'':`scaleY(${flex})`)} // the eyelid curves stretch with scroll speed
+  M.tilts.forEach((t,i)=>{const b=T[i];if(b.top>H||b.bottom<0)return; // each recording stands up as it arrives, then leans toward the pointer
+    const k=clamp((H*1.02-b.top)/(H*.72)),e=1-Math.pow(1-k,2),on=HOVER&&lamp.used&&lamp.y>b.top&&lamp.y<b.bottom;
+    t.rx+=((on?-(lamp.y/H-.5)*7:0)-t.rx)*Math.min(1,dt*6);t.ry+=((on?(lamp.x/W-.5)*9:0)-t.ry)*Math.min(1,dt*6);
+    const side=i%2?-1:1,s=`perspective(1500px) translateY(${((1-e)*90).toFixed(1)}px) rotateX(${((1-e)*42+t.rx).toFixed(2)}deg) rotateY(${((1-e)*-16*side+t.ry).toFixed(2)}deg) scale(${(.8+.2*e).toFixed(4)})`;
+    if(s!==t.s){t.s=s;t.e.style.transform=s}});
+  M.shots.forEach((s,i)=>{const b=G[i];if(b.top>H||b.bottom<0)return;const on=HOVER&&lamp.used&&lamp.x>b.left&&lamp.x<b.right&&lamp.y>b.top&&lamp.y<b.bottom;
+    s.rx+=((on?-((lamp.y-b.top)/b.height-.5)*14:0)-s.rx)*Math.min(1,dt*8);s.ry+=((on?((lamp.x-b.left)/b.width-.5)*16:0)-s.ry)*Math.min(1,dt*8);
+    const q=`perspective(1100px) rotateX(${s.rx.toFixed(2)}deg) rotateY(${s.ry.toFixed(2)}deg)`;if(q!==s.q){s.q=q;s.p.style.transform=q}
+    if(s.i)s.i.style.translate=`0 ${(((b.top+b.height/2)/H-.5)*-9).toFixed(2)}%`});
+  M.quotes.forEach((q,i)=>{const b=Q[i];if(!b)return;const k=Math.max(q.k,clamp((H*.9-b.top)/(H*.42)));if(k===q.k)return;q.k=k;q.w.forEach((w,j)=>{const o=clamp(k*(q.w.length+.6)-j);w.style.opacity=.13+.87*o;w.style.translate=`0 ${((1-o)*.22).toFixed(3)}em`})});
+  M.runs.forEach((r,i)=>{if(R[i].top>H||R[i].bottom<0||!r.w)return;r.x=(r.x+dt*(r.d*(M.calmBand?0:70)+speed*.22*r.d))%r.w;if(r.x<0)r.x+=r.w;r.e.style.transform=`translate3d(${(-r.x).toFixed(1)}px,0,0) skewX(${clamp(speed/-190,-14,14).toFixed(2)}deg)`});
+  if(E2)M.eyes.forEach((e,i)=>{const b=E2[i],dx=(lamp.used?lamp.x:W/2+gaze.x*W/2)-(b.left+b.width/2),dy=(lamp.used?lamp.y:H/2+gaze.y*H/2)-(b.top+b.height/2),n=Math.hypot(dx,dy)||1,m=Math.min(1,n/160);e.style.setProperty('--gx',(dx/n*m*1.7).toFixed(2));e.style.setProperty('--gy',(dy/n*m*2.4).toFixed(2))});
+  if(eyeOn&&HOVER&&now>2600)for(const c of M.chars){const k=lamp.used?Math.max(0,1-Math.hypot(lamp.x-c.x,(lamp.y+y-c.y)*.8)/210):0;c.s+=(k-c.s)*Math.min(1,dt*10);const s=c.s<.004?'':`scale(${(1-c.s*.1).toFixed(3)},${(1+c.s*.5).toFixed(3)})`;if(s!==c.t){c.t=s;c.e.style.transform=s}} // letters stretch toward you
+  // with nobody pointing, the eye looks around by itself
+  if(now-idle>2600&&now>nextLook&&intro>=1){nextLook=now+700+Math.random()*1900;gaze.tx=(Math.random()*2-1)*.85;gaze.ty=(Math.random()*2-1)*.7;if(!HOVER)wideTo=.94+Math.random()*.14}
+  if(now>nextBlink){nextBlink=now+260+Math.random()*900;const l=E2?M.eyes:M.tabEyes,e=l[Math.floor(Math.random()*l.length)];if(e){e.classList.add('shut');setTimeout(()=>e.classList.remove('shut'),150)}}
+  slow+=(dt-slow)*Math.min(1,dt*.8);if(!lite&&now>4000&&slow>1/40&&!document.hidden){lite=true;document.documentElement.classList.add('lite')} // on a slow computer the backgrounds hold still so the rest stays smooth
+  if(lite)return;
+  turn+=dt*.016+Math.abs(speed)*dt*.00012;let dirtyLamp=false;for(const f of near){if(f.classList.contains('veins'))continue;f._a=turn*(f.classList.contains('b')?-1:1);f.firstElementChild.style.transform=`rotate(${f._a.toFixed(4)}rad)`;dirtyLamp=true}if(dirtyLamp&&lamp.used)lamp.moved=true;
+  dust(dt,W,H)}
+let D=null,slow=1/60,lite=false;
+function dust(dt,W,H){ // specks drifting in the light; they stream when you scroll
+  if(!D){const c=document.createElement('canvas');c.id='dust';c.setAttribute('aria-hidden','true');document.body.append(c);D={c,x:c.getContext('2d'),p:Array.from({length:W<900?20:46},()=>({x:Math.random(),y:Math.random(),z:.25+Math.random()*Math.random()*1.500,a:Math.random()*6.3,s:.4+Math.random()*.8,dx:0,dy:0}))}}
+  const {c,x}=D;if(c.width!==W||c.height!==H){c.width=W;c.height=H}x.clearRect(0,0,W,H);x.fillStyle=x.strokeStyle=C.accent;x.lineCap='round';
+  for(const p of D.p){p.a+=dt*p.s;p.y-=dt*(.012*p.z)+speed*dt*p.z*.32/H;p.x+=Math.sin(p.a)*dt*.012;p.y=(p.y%1+1)%1;p.x=(p.x%1+1)%1;
+    let X=p.x*W,Y=p.y*H;if(lamp.used){const ux=X-lamp.x,uy=Y-lamp.y,n=Math.hypot(ux,uy)||1,f=Math.max(0,1-n/150)*46;p.dx+=(ux/n*f-p.dx)*Math.min(1,dt*5);p.dy+=(uy/n*f-p.dy)*Math.min(1,dt*5)}X+=p.dx;Y+=p.dy;
+    x.globalAlpha=(.28+.4*(.5+.5*Math.sin(p.a*1.7)))*Math.min(1,p.z);x.lineWidth=1.300+p.z*1.900;x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y+clamp(speed*.014*p.z,-60,60)+.01);x.stroke()}}
+addEventListener('pointermove',e=>{idle=performance.now();if(!HOVER||calm)return;const b=e.target.closest?.('.btn,.ctl button');if(b!==move.b){if(move.b)move.b.style.translate='';move.b=b}if(b){const r=b.getBoundingClientRect();b.style.translate=`${((e.clientX-r.left)/r.width-.5)*12}px ${((e.clientY-r.top)/r.height-.5)*10}px`}},{passive:true}); // buttons lean toward the pointer
+addEventListener('pointerdown',()=>{idle=performance.now()},{passive:true});
+document.addEventListener('pointerover',e=>{if(M)M.calmBand=!!e.target.closest?.('.band')});
 
 /* ---------- Page ---------- */
 let editing=false,undo=[];
 const K=(k,v,ph='')=>`<span data-k="${k}"${editing?` contenteditable="plaintext-only" spellcheck="true" data-ph="${esc(ph)}"`:''}>${esc(v)}</span>`;
+// Text that moves letter by letter. While editing it is plain text again.
+const letters=v=>{let n=0;return `<span class="sr">${esc(v)}</span><span aria-hidden="true">${String(v??'').split(' ').map(w=>`<span class="wd">${[...w].map(c=>`<span class="ch" style="--i:${n++}">${esc(c)}</span>`).join('')}</span>`).join(' ')}</span>`};
+const L=(k,v)=>moves()?`<span class="split">${letters(v)}</span>`:K(k,v);
+const moves=()=>!calm&&!editing;
+const reel=w=>posesOf(w)?`<span class="reel"><img alt="" src="${posesOf(w).strip}"></span>`:'';
 const tools=(list,i,extra='')=>`<div class="ed">${extra}<button data-up="${list}.${i}"${i?'':' disabled'}>Move up</button><button data-down="${list}.${i}"${i<C[list].length-1?'':' disabled'}>Move down</button><button data-del="${list}.${i}">Remove</button></div>`;
 function blocky(i){ // empty picture slot: a character built from the rig's six blocks
   const c=k=>PALETTE[(i+k)%5];
@@ -381,51 +489,54 @@ const smallEye=(c,i)=>`<svg viewBox="0 0 74 44" aria-hidden="true"><clipPath id=
 const TABS=[['games','gamesTab','games'],['track-record','reviewsTab','reviews'],['works','worksTab','works'],['rates','ratesTab','rates'],['about','aboutTab']];
 function render(){
   seen.disconnect();lit.disconnect();near.clear();sized.disconnect();seesEye.disconnect();
-  document.body.classList.toggle('editing',editing);
+  document.body.classList.toggle('editing',editing);document.documentElement.classList.toggle('motion',moves());
   const st=document.documentElement.style; for(const k in BASE)st.setProperty('--'+k,hex(C[k],BASE[k]));
   document.documentElement.classList.toggle('flat',lum(hex(C.ink,BASE.ink))>70);
   const links=C.links.filter(l=>editing||safeUrl(l.url)||handle(l.url)); cur=Math.max(0,Math.min(cur,C.works.length-1));
   $('#page').innerHTML=`
   <section id="home">
-    <h1>${K('name',C.name)}</h1>
+    <h1>${L('name',C.name)}</h1>
     <div class="stage"><i class="aura" aria-hidden="true"></i>${FIBRES()}<svg class="eye" aria-hidden="true"><radialGradient id="sp"><stop offset=".6" style="stop-color:var(--c);stop-opacity:.75"/><stop offset="1" style="stop-color:var(--c);stop-opacity:0"/></radialGradient><clipPath id="almond"><path/></clipPath><path class="white" fill="var(--white)"/><g clip-path="url(#almond)"><circle class="spill" r="1.65" fill="url(#sp)"/><g class="iris"></g></g></svg>
       <div class="lens"><div class="pupil"><video muted playsinline aria-label="Recording of one of the animations"></video></div></div>
       <svg class="eye over" aria-hidden="true"><g clip-path="url(#almond)"><path class="shade" fill="none" stroke="var(--lid)" opacity=".38"/><g class="glint" fill="var(--white)"></g></g><path class="rim" fill="none" stroke="var(--ink)" stroke-linejoin="round"/><path class="lash" fill="none" stroke="var(--lid)" stroke-linecap="round"/></svg></div>
     <p class="say">${K('statement',C.statement)}</p>
     <p class="what"><b id="now"></b><button id="next">Next animation</button><a href="#works">See all works</a></p>
   </section>
-  <nav class="tabs" aria-label="Sections">${TABS.map(([id,k,list],i)=>`<a href="#${id}">${smallEye('var(--accent)',i)}<span>${esc(C[k])}${list?` <i>${C[list].length}</i>`:''}</span></a>`).join('')}</nav>
+  <nav class="tabs" aria-label="Sections">${TABS.map(([id,k,list],i)=>`<a href="#${id}">${smallEye('var(--accent)',i)}<span>${esc(C[k])}${list?` <i>${C[list].length}</i>`:''}</span></a>`).join('')}<i class="bar"></i></nav>
   <main>
-  <section id="games" class="dark"><div class="fx">${FIBRES("a")}${FIBRES("b")}</div><h2>${K('gamesTitle',C.gamesTitle)}</h2>
+  <section id="games" class="dark"><div class="fx">${FIBRES("a")}${FIBRES("b")}</div><h2 data-in>${L('gamesTitle',C.gamesTitle)}</h2>
     <div class="games">${C.games.map((g,i)=>{const u=!editing&&safeUrl(g.url),pic=/^(data:image\/(jpeg|png|webp)|img\/)/.test(g.image)?`<img alt="" src="${g.image}">`:blocky(i);
-      const stats=STATS.filter(([k])=>editing||g[k]).map(([k,word])=>`<li class="${k}"><b>${K(`games.${i}.${k}`,g[k],word)}</b> ${word}</li>`).join('');
-      const inner=`<span class="shot">${pic[1]==="i"?pic.replace("<img","<img class=\"cast\""):""}<span class="pic">${pic}</span></span><div class="info"><p class="role">${K(`games.${i}.role`,g.role)}</p><h3>${K(`games.${i}.name`,g.name)}</h3>${editing||g.about?`<p class="about">${K(`games.${i}.about`,g.about,'What is this game?')}</p>`:''}${stats?`<ul class="stats">${stats}</ul>`:''}${u?'<span class="btn">Play on Roblox</span>':''}</div>`;
+      const stats=STATS.filter(([k])=>editing||g[k]).map(([k,word])=>`<li class="${k}" data-in><b data-count>${K(`games.${i}.${k}`,g[k],word)}</b> ${word}</li>`).join('');
+      const inner=`<span class="shot" data-in>${pic[1]==="i"?pic.replace("<img","<img class=\"cast\""):""}<span class="pic">${pic}</span></span><div class="info"><h3 data-in>${L(`games.${i}.name`,g.name)}</h3><p class="role">${K(`games.${i}.role`,g.role)}</p>${editing||g.about?`<p class="about">${K(`games.${i}.about`,g.about,'What is this game?')}</p>`:''}${stats?`<ul class="stats">${stats}</ul>`:''}${u?'<span class="btn">Play on Roblox</span>':''}</div>`;
       return `<article class="game">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="face">${inner}</div>`}
       ${tools('games',i,`<label>Picture<input type="file" accept="image/*" data-img="games.${i}.image"></label><input type="url" data-u="games.${i}.url" value="${esc(g.url)}" placeholder="https:// link to the game" aria-label="Link to ${esc(g.name)}">`)}</article>`}).join('')}</div>
     <div class="ed"><button data-add="games">Add a game</button></div></section>
-  <section id="track-record"><div class="fx">${FIBRES("veins")}</div><h2>${K('reviewsTitle',C.reviewsTitle)}</h2>
-    ${C.reviews.map((r,i)=>{const n=Math.max(1,Math.min(5,r.stars|0));return `<figure class="review"><div class="stars" role="img" aria-label="${n} out of 5 stars">${STAR.repeat(n)}</div>
-      <blockquote>“${K(`reviews.${i}.text`,r.text)}”</blockquote>
+  <section id="track-record"><i class="arc"></i><div class="fx">${FIBRES("veins")}</div><h2>${K('reviewsTitle',C.reviewsTitle)}</h2>
+    ${C.reviews.map((r,i)=>{const n=Math.max(1,Math.min(5,r.stars|0));return `<figure class="review"><div class="stars" data-in role="img" aria-label="${n} out of 5 stars">${Array.from({length:n},(_,j)=>STAR.replace('<svg','<svg style="--i:'+j+'"')).join('')}</div>
+      <blockquote>${moves()?`<span class="sr">“${esc(r.text)}”</span><span aria-hidden="true">${`“${r.text}”`.split(' ').map(w=>`<span class="say-w">${esc(w)}</span>`).join(' ')}</span>`:`“${K(`reviews.${i}.text`,r.text)}”`}</blockquote>
       <figcaption>${editing||r.by?K(`reviews.${i}.by`,r.by,'Who left this review?'):'<mark>Draft</mark> Reviewer to be added'}</figcaption>
       ${tools('reviews',i,`<button data-star="${i}.-1"${n>1?'':' disabled'}>Fewer stars</button><button data-star="${i}.1"${n<5?'':' disabled'}>More stars</button>`)}</figure>`}).join('')}
     <div class="ed"><button data-add="reviews">Add a review</button></div></section>
-  <section id="works"><div class="fx"></div><h2>${K('worksTitle',C.worksTitle)}</h2>
-    <div class="works">${C.works.map((w,i)=>`<article class="work${posesOf(w)?'':' raw'}" id="work-${i}" style="--c:${hex(w.color,PALETTE[i%5])}"><div class="screen">${FIBRES()}<video data-i="${i}" muted loop playsinline preload="none" poster="${posterOf(w)}" aria-label="${esc(w.title)}"></video><div class="line"><input type="range" min="0" max="1" step="0.0333" value="0" aria-label="Move through ${esc(w.title)}"></div></div>
-      <div class="side"><h3>${K(`works.${i}.title`,w.title)}</h3><p class="note">${K(`works.${i}.note`,w.note,'Describe this work')}</p><div class="ctl"><button class="pp">${PAUSE}</button><button class="fs" aria-label="Watch ${esc(w.title)} full screen">${FULL}</button></div>${posesOf(w)?`<div class="poses" role="group" aria-label="Key poses of ${esc(w.title)}">${posesOf(w).poses.map((t,n,a)=>`<button class="pose" style="background-position:${n/(a.length-1)*100}% 0" aria-label="Show pose ${n+1}"></button>`).join('')}</div>`:''}
+  <section id="works"><i class="arc"></i><div class="fx"></div><h2 data-in>${L('worksTitle',C.worksTitle)}</h2>
+    ${moves()&&C.works.length?`<div class="band" aria-hidden="true">${[1,-1].map(d=>`<div class="run" data-dir="${d}">${[0,1].map(()=>`<div>${[0,1].map(()=>(d>0?C.works:[...C.works].reverse()).map(w=>`<span style="--c:${hex(w.color,PALETTE[C.works.indexOf(w)%5])}">${d>0?`<b>${esc(w.title)}</b>`:''}${reel(w)}</span>`).join('')).join('')}</div>`).join('')}</div>`).join('')}</div>`:''}
+    <div class="works">${C.works.map((w,i)=>`<article class="work${posesOf(w)?'':' raw'}" id="work-${i}" style="--c:${hex(w.color,PALETTE[i%5])}"><div class="screen">${FIBRES()}<div class="tilt"><video data-i="${i}" muted loop playsinline preload="none" poster="${posterOf(w)}" aria-label="${esc(w.title)}"></video></div><div class="line"><input type="range" min="0" max="1" step="0.0333" value="0" aria-label="Move through ${esc(w.title)}"></div></div>
+      <div class="side"><h3 data-in>${L(`works.${i}.title`,w.title)}</h3><p class="note">${K(`works.${i}.note`,w.note,'Describe this work')}</p><div class="ctl"><button class="pp">${PAUSE}</button><button class="fs" aria-label="Watch ${esc(w.title)} full screen">${FULL}</button></div>${posesOf(w)?`<div class="poses" data-in role="group" aria-label="Key poses of ${esc(w.title)}">${posesOf(w).poses.map((t,n,a)=>`<button class="pose" style="--i:${n};background-position:${n/(a.length-1)*100}% 0" aria-label="Show pose ${n+1}"></button>`).join('')}</div>`:''}
       ${tools('works',i,`<label>Color <input type="color" data-c="works.${i}.color" value="${hex(w.color,PALETTE[i%5])}"></label><label>Replace video<input type="file" accept="video/mp4,video/webm" data-video="${i}"></label>`)}</div></article>`).join('')}</div>
     <div class="ed"><label>Add a video<input type="file" accept="video/mp4,video/webm" data-video="new"></label></div></section>
-  <section id="rates"><div class="fx">${FIBRES()}</div><h2>${K('ratesTitle',C.ratesTitle)}</h2>
-    ${C.rates.map((r,i)=>`<div class="rate"><p><b>${K(`rates.${i}.price`,r.price)}</b> <span class="for">${K(`rates.${i}.detail`,r.detail)}</span></p>${tools('rates',i)}</div>`).join('')}
+  <section id="rates"><i class="arc"></i><div class="fx">${FIBRES()}</div><h2>${K('ratesTitle',C.ratesTitle)}</h2>
+    ${C.rates.map((r,i)=>`<div class="rate" data-in><p><b data-count>${K(`rates.${i}.price`,r.price)}</b> <span class="for">${K(`rates.${i}.detail`,r.detail)}</span></p>${tools('rates',i)}</div>`).join('')}
     <div class="ed"><button data-add="rates">Add a rate</button></div>
     ${links.length&&!editing?`<a class="btn" href="#contact">${esc(C.contactTitle)}</a>`:''}
     <div class="pupil2" aria-hidden="true" style="--c:var(--accent)"><svg viewBox="-200 -200 400 400">${irisArt(196,100,'ig2')}</svg>${eyePoster(C.works[3]||C.works[0]||{})?`<img alt="" src="${eyePoster(C.works[3]||C.works[0])}">`:''}</div></section>
   </main>
-  <footer id="about"><div class="fx">${FIBRES()}</div><div class="last"><div><h2>${K('aboutTitle',C.aboutTitle)}</h2>
+  <footer id="about"><i class="arc"></i><div class="fx">${FIBRES()}</div><div class="last"><div><h2 data-in>${L('aboutTitle',C.aboutTitle)}</h2>
     <div class="facts">${C.facts.map((f,i)=>`<p>${K(`facts.${i}.label`,f.label)}${K(`facts.${i}.value`,f.value)}</p>`).join('')}</div>
-    ${links.length?`<h3 id="contact">${K('contactTitle',C.contactTitle)}</h3><div class="links">${links.map((l,i)=>editing?`<div>${K(`links.${i}.label`,l.label)}<div class="ed"><input type="text" class="wide" data-u="links.${i}.url" value="${esc(l.url)}" placeholder="https:// link or a username" aria-label="Link or username for ${esc(l.label)}"><button data-del="links.${i}">Remove</button></div></div>`:safeUrl(l.url)?`<a href="${esc(safeUrl(l.url))}" class="btn" target="_blank" rel="noopener">${esc(l.label)}</a>`:`<p class="handle">${esc(l.label)}: <span>${esc(l.url)}</span> <button data-copy="${esc(l.url)}" aria-label="Copy ${esc(l.label)} username">Copy</button></p>`).join('')}</div>`:''}
+    ${links.length?`<h3 id="contact" data-in>${L('contactTitle',C.contactTitle)}</h3><div class="links">${links.map((l,i)=>editing?`<div>${K(`links.${i}.label`,l.label)}<div class="ed"><input type="text" class="wide" data-u="links.${i}.url" value="${esc(l.url)}" placeholder="https:// link or a username" aria-label="Link or username for ${esc(l.label)}"><button data-del="links.${i}">Remove</button></div></div>`:safeUrl(l.url)?`<a href="${esc(safeUrl(l.url))}" class="btn" target="_blank" rel="noopener">${esc(l.label)}</a>`:`<p class="handle">${esc(l.label)}: <span>${esc(l.url)}</span> <button data-copy="${esc(l.url)}" aria-label="Copy ${esc(l.label)} username">Copy</button></p>`).join('')}</div>`:''}
     <div class="ed"><button data-add="links">Add a link</button></div></div><div class="peek" aria-hidden="true"><svg viewBox="0 0 74 44" style="--c:var(--accent)"><clipPath id="pk"><path d="M3 24C18 -4 54 -4 71 20 55 46 20 48 3 24Z"/></clipPath><g clip-path="url(#pk)"><path fill="var(--white)" d="M0 0h74v44H0z"/><g class="ir"><g transform="translate(37 22)">${irisArt(18.5,10,'ig3')}</g><ellipse cx="25" cy="13" rx="3" ry="1.700" transform="rotate(-42 25 13)" fill="var(--white)"/></g><path class="up" fill="var(--ink)" d="M-4 -40H78V6C58 -4 18 -4 -4 8Z"/></g><path d="M3 24C18 -4 54 -4 71 20" fill="none" stroke="var(--lid)" stroke-width="3" stroke-linecap="round"/></svg></div></div>
+    ${moves()?`<div class="crowd" data-in aria-hidden="true">${Array.from({length:13},(_,i)=>`<div style="--i:${i};--w:${[1,.62,1.25,.8,1.5,.7,1.1,.56,1.35,.75,1.05,.66,1.2][i]}">${smallEye(hex(C.works[i%Math.max(1,C.works.length)]?.color,PALETTE[i%5]),20+i)}</div>`).join('')}</div>`:''}
     <div class="end"><span>${esc(C.name)}</span><button id="edit" hidden>Edit page</button></div></footer>`;
   const eye=$('.pupil video'); let played=0; eye.onended=()=>{played+=eye.duration||9;if(played<4.5)return run(eye);played=0;const n=(cur+1)%C.works.length;n===cur?run(eye):look(n)}; // each recording plays once, then the eye blinks
+  stageMotion();
   sized.observe($('.stage')); seesEye.observe($('.stage')); measure(); look(cur,false);
   $$('.work').forEach(a=>{const v=$('video',a),b=$('.pp',a),s=$('.poses',a),ui=()=>{b.innerHTML=v.paused?PLAY:PAUSE;b.setAttribute('aria-label',(v.paused?'Play ':'Pause ')+(v.getAttribute('aria-label')))};
     v.onplay=v.onpause=ui;ui();v.onclick=b.onclick=()=>{if(v.paused){v._held=false;run(v)}else{v._held=true;v.pause()}};
@@ -537,7 +648,7 @@ $('#save').onclick=async()=>{
   editing=false;redo();
 };
 let loaded=document.readyState!=='loading'; // the videos arrive after the words
-render(); setTimeout(texture,60); document.fonts?.ready.then(measure); requestAnimationFrame(tick);
+render(); setTimeout(texture,60); document.fonts?.ready.then(()=>{measure();measureMotion()}); requestAnimationFrame(tick);
 if(!loaded) document.addEventListener('DOMContentLoaded',()=>{loaded=true;look(cur,false);$$('.work video').forEach(v=>{if(v._on&&!v.src){const u=srcOf(C.works[v.dataset.i]);if(u){v.src=u;if(!calm)run(v)}}});showEdit()});
 }
 </script>
