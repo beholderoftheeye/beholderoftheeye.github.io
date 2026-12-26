@@ -75,12 +75,13 @@ p{text-wrap:pretty}
 .btn:hover{box-shadow:0 6px 30px color-mix(in oklab,var(--accent) 45%,transparent)}
 .btn:hover,a:hover>.info .btn,a:hover>.row .btn{border-radius:4px 26px 4px 26px}
 
-.games{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(48px,6vw,96px) var(--col);margin-top:clamp(32px,4vw,60px)}
-.game{grid-column:span 12}
-.game:nth-child(3n+1){grid-column:span 7}.game:nth-child(3n+2){grid-column:span 5;margin-top:clamp(0px,9vw,140px)}
-.game:only-child,.game:nth-child(3n+1):last-child{grid-column:span 12}
-.pic{position:relative;aspect-ratio:4/3;display:block;overflow:hidden;border-radius:6px 34% 6px 34%;background:var(--panel);transition:border-radius .6s cubic-bezier(.16,1,.3,1)}
-.game:nth-child(3n+2) .pic{aspect-ratio:1}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:36px var(--col);margin-top:clamp(22px,2.400vw,36px)}
+.game{max-width:460px}
+#games{padding-bottom:calc(clamp(36px,4vw,64px) + var(--arc))}
+#games h2{font-size:clamp(30px,4vw,58px);max-width:none}
+.pic{position:relative;aspect-ratio:16/10;display:block;overflow:hidden;border-radius:6px 34% 6px 34%;background:var(--panel);transition:border-radius .6s cubic-bezier(.16,1,.3,1)}
+.game:nth-child(even) .pic{border-radius:34% 6px 34% 6px}
+.game:nth-child(even) a:hover .pic{border-radius:6px 34% 6px 34%}
 .motion .pic img{scale:1.12}
 .pic img,.pic svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .8s cubic-bezier(.16,1,.3,1)}
 .game>a,.game>.face{display:block;text-decoration:none}
@@ -92,20 +93,15 @@ p{text-wrap:pretty}
 #games .fib{--f:color-mix(in oklab,var(--lid) 60%,#7fa8ff);--hot:var(--accent);--o:.6}
 #games .a{--s:min(130vw,1700px);--x:102%;--y:16%}
 #games .b{--s:min(110vw,1400px);--x:-4%;--y:78%}
-.game .info{display:block;padding-top:24px}
-.game h3{font-size:clamp(28px,3.400vw,52px);overflow-wrap:anywhere;text-wrap:balance}
-.game .about{margin-top:10px;max-width:34em}
-.stats{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 26px;margin:18px 0 22px;padding:0;list-style:none;font-weight:700;font-variant-numeric:tabular-nums}
+.game .info{display:block;padding-top:16px}
+.game .btn{min-height:44px;padding:0 18px;font-size:16px}
+.game h3{font-size:clamp(21px,2vw,30px);overflow-wrap:anywhere;text-wrap:balance}
+.game .about{margin-top:4px;max-width:34em}
+.stats{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;margin:10px 0 14px;padding:0;list-style:none;font-weight:700;font-variant-numeric:tabular-nums}
 .stats li{display:flex;align-items:baseline;gap:.4em}
 .stats .plays{flex:1 0 100%;color:var(--accent)}
-.stats .plays b{font:400 clamp(40px,5vw,76px)/1 "Dela Gothic One",sans-serif}
-.game .role{margin-top:8px;font-weight:700}
-@media(min-width:901px){
-  .game:nth-child(3n)>a,.game:nth-child(3n)>.face,.game:nth-child(3n+1):last-child>a,.game:nth-child(3n+1):last-child>.face{display:grid;grid-template-columns:7fr 5fr;gap:var(--col);align-items:center}
-  .game:nth-child(3n) .pic,.game:nth-child(3n+1):last-child .pic{aspect-ratio:16/10}
-  .game:nth-child(3n) .info,.game:nth-child(3n+1):last-child .info{padding:0 0 0 clamp(0px,2vw,32px)}
-}
-
+.stats .plays b{font:400 clamp(28px,2.700vw,42px)/1 "Dela Gothic One",sans-serif}
+.game .role{margin-top:4px;font-weight:700}
 #track-record .fib{width:100%;height:100%;left:0;top:0;--f:color-mix(in oklab,var(--lid) 45%,#5b9dff);--hot:color-mix(in oklab,var(--accent),var(--ink) 12%);--o:.5}
 #track-record{background:var(--paper);color:var(--ink);text-align:center}
 #track-record h2{font-size:clamp(24px,2.600vw,38px);max-width:none}
@@ -244,6 +240,14 @@ h1 .fit .ch{animation:none!important}
 .crowd .up{transform:translateY(-4px);transition:transform .16s}
 @media(max-width:900px){.crowd>div:nth-child(n+8){display:none}}
 
+@media(max-width:560px){ /* phones: small picture beside the words */
+  .games{gap:26px}
+  .game{max-width:none}
+  .game>a,.game>.face{display:grid;grid-template-columns:42% 1fr;gap:16px;align-items:start}
+  .game .pic{aspect-ratio:1}
+  .game .info{padding-top:0}
+}
+
 /* Editing */
 .ed{display:none}
 .editing .ed{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:15px}
@@ -277,8 +281,6 @@ label:focus-within{outline:3px solid currentColor;outline-offset:2px}
   .tabs a{flex-direction:column;justify-content:center;gap:3px;font-size:13px;text-align:center}
   .tabs svg{width:42px;height:25px}
   .tabs i{display:none}
-  .game:nth-child(n){grid-column:span 12;margin-top:0}
-  .game:nth-child(n) .pic{aspect-ratio:4/3}
   h1{text-wrap:balance}
   .pupil2{--w:min(88vw,400px);width:var(--w);right:calc(var(--w)*-.38);top:auto;bottom:calc(var(--w)*-.36);translate:none}
   #rates{padding-bottom:calc(var(--gap) + var(--arc) + min(40vw,150px))}
