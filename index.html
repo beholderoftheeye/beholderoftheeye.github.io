@@ -213,6 +213,9 @@ footer>.arc{background:var(--ink)}
 .deep footer>.arc{background:color-mix(in oklab,var(--ink) 94%,transparent)}
 .deep .stage .fib{--o:.16}.deep #games .fib{--o:.2}.deep #about .fib{--o:.22}.deep #track-record .fib{--o:.24}.deep #rates .fib{--o:.16}.deep .screen .fib .ready,.deep .lit .fib .ready{--o:.12}
 
+#dust{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none;will-change:transform}
+.editing #dust,html:not(.motion) #dust{display:none}
+
 /* Motion. Letters land with squash and stretch, the way an animator would do it */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wd{display:inline-block;white-space:nowrap}
@@ -486,6 +489,7 @@ function move(now,dt){
   if(now>nextBlink){nextBlink=now+260+Math.random()*900;const l=E2?M.eyes:M.tabEyes,e=l[Math.floor(Math.random()*l.length)];if(e){e.classList.add('shut');setTimeout(()=>e.classList.remove('shut'),150)}}
   slow+=(dt-slow)*Math.min(1,dt*.8);if(!lite&&now>4000&&slow>1/40&&!document.hidden){lite=true;document.documentElement.classList.add('lite')} // on a slow computer the backgrounds hold still so the rest stays smooth
   space(dt,W,H);
+  if(!lite||speed||Sp?.on){dust(dt,W,H);Sp.on=!!speed;if(lite&&!speed)Sp.x.clearRect(0,0,W,H)} // on a slow computer the sparks only show while you scroll
   if(lite)return;
   turn+=dt*.016+Math.abs(speed)*dt*.00012;let dirtyLamp=false;for(const f of near){if(f.classList.contains('veins'))continue;f._a=turn*(f.classList.contains('b')?-1:1);f.firstElementChild.style.transform=`rotate(${f._a.toFixed(4)}rad)`;dirtyLamp=true}if(dirtyLamp&&lamp.used)lamp.moved=true}
 let D=null,slow=1/60,lite=false;
@@ -511,6 +515,13 @@ function space(dt,W,H){ // one deep space behind the whole page: frames tumble, 
     x.globalAlpha=fade(z)*(f.k?.36:.7);x.strokeStyle=cols[f.k];x.lineWidth=q*(1.1+22/z);x.beginPath();P.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.stroke()}
   for(let i=0;i<D.dots.length;i+=lite?2:1){const p=D.dots[i],z=wrap(p.z);if(z<4)continue;const [X,Y]=at(p.x,p.y,z),w=Math.max(2.4*q,p.s*F/z*1.5);if(X<-w||Y<-w||X>cw+w||Y>ch+w)continue;x.globalAlpha=fade(z)*(p.k?.6:1)*(.75+.25*Math.sin(D.t*1.6+p.p));x.drawImage(D.soft[p.k],X-w/2,Y-w/2,w,w)}
   x.globalAlpha=1}
+let Sp=null;
+function dust(dt,W,H){ // specks drifting in the light; they stream when you scroll
+  if(!Sp){const c=document.createElement('canvas');c.id='dust';c.setAttribute('aria-hidden','true');document.body.append(c);Sp={c,x:c.getContext('2d'),p:Array.from({length:W<900?20:46},()=>({x:Math.random(),y:Math.random(),z:.25+Math.random()*Math.random()*1.500,a:Math.random()*6.3,s:.4+Math.random()*.8,dx:0,dy:0}))}}
+  const {c,x}=Sp;if(c.width!==W||c.height!==H){c.width=W;c.height=H}x.clearRect(0,0,W,H);x.fillStyle=x.strokeStyle=C.accent;x.lineCap='round';
+  for(const p of Sp.p){p.a+=dt*p.s;p.y-=dt*(.012*p.z)+speed*dt*p.z*.32/H;p.x+=Math.sin(p.a)*dt*.012;p.y=(p.y%1+1)%1;p.x=(p.x%1+1)%1;
+    let X=p.x*W,Y=p.y*H;if(lamp.used){const ux=X-lamp.x,uy=Y-lamp.y,n=Math.hypot(ux,uy)||1,f=Math.max(0,1-n/150)*46;p.dx+=(ux/n*f-p.dx)*Math.min(1,dt*5);p.dy+=(uy/n*f-p.dy)*Math.min(1,dt*5)}X+=p.dx;Y+=p.dy;
+    x.globalAlpha=(.28+.4*(.5+.5*Math.sin(p.a*1.7)))*Math.min(1,p.z);x.lineWidth=1.300+p.z*1.900;x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y+clamp(speed*.014*p.z,-60,60)+.01);x.stroke()}}
 const still=()=>{if(!moves())space(0,innerWidth,innerHeight)}; // reduced motion and editing: the same scene, standing still
 addEventListener('resize',still);
 addEventListener('pointermove',e=>{idle=performance.now();if(!HOVER||calm)return;const b=e.target.closest?.('.btn,.ctl button');if(b!==move.b){if(move.b)move.b.style.translate='';move.b=b}if(b){const r=b.getBoundingClientRect();b.style.translate=`${((e.clientX-r.left)/r.width-.5)*12}px ${((e.clientY-r.top)/r.height-.5)*10}px`}},{passive:true}); // buttons lean toward the pointer
