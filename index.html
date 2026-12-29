@@ -203,6 +203,16 @@ footer h3{font-size:clamp(40px,6.600vw,96px);margin-top:clamp(56px,7vw,110px);ma
 .deep #rates .btn{background:var(--accent);color:var(--ink)}
 .deep .pupil2::before{content:"";position:absolute;inset:-75%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklab,var(--accent) 34%,transparent) 45%,transparent)}
 
+/* The scene behind the page shows through every dark section */
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#home,#works,#games,footer{background-color:transparent!important}
+#games>.arc{background:none}
+footer>.arc{background:var(--ink)}
+.deep #track-record{background-color:color-mix(in oklab,oklch(from var(--ink) calc(l + .035) calc(c*2.4) h) 62%,transparent)}
+.deep #rates{background-color:color-mix(in oklab,color-mix(in oklab,var(--ink) 88%,var(--accent)) 62%,transparent)}
+.deep footer>.arc{background:color-mix(in oklab,var(--ink) 94%,transparent)}
+.deep .stage .fib{--o:.16}.deep #games .fib{--o:.2}.deep #about .fib{--o:.22}.deep #track-record .fib{--o:.24}.deep #rates .fib{--o:.16}.deep .screen .fib .ready,.deep .lit .fib .ready{--o:.12}
+
 /* Motion. Letters land with squash and stretch, the way an animator would do it */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wd{display:inline-block;white-space:nowrap}
@@ -214,10 +224,8 @@ h1 .fit .ch{animation:none!important}
 .motion [data-in].in .ch{animation:land .72s calc(var(--i)*26ms) cubic-bezier(.4,0,.3,1) backwards}
 .tabs .bar{display:block;min-width:0;margin:0;border-radius:0;padding:0;position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent);transform:scaleX(0);will-change:transform;transform-origin:0 50%}
 .tabs .shut .up,.crowd .shut .up{transform:translateY(40px)!important;transition-duration:.08s}
-#dust,.motion .fib canvas:first-child,.motion .pic img,.motion .shot .pic{will-change:transform}
+.motion .fib canvas:first-child,.motion .pic img,.motion .shot .pic{will-change:transform}
 .motion .pic img{will-change:translate}
-#dust{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none}
-.editing #dust,html:not(.motion) #dust,.lite #dust{display:none}
 .motion .shot .pic{clip-path:circle(0 at 50% 50%);transition:clip-path 1.2s cubic-bezier(.16,1,.3,1),border-radius .6s cubic-bezier(.16,1,.3,1)}
 .motion .shot.in .pic{clip-path:circle(75% at 50% 50%)}
 .motion .shot:not(.in) .cast{opacity:0}
@@ -448,7 +456,7 @@ const arrive=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)re
 function count(el){ // numbers run up to their real value
   const full=el.textContent,m=full.match(/^([\d.,]+)(.*)$/s);if(!m||!moves())return;const goal=parseFloat(m[1].replace(/,/g,'')),d=(m[1].split('.')[1]||'').length,comma=m[1].includes(','),t0=performance.now();if(!goal)return;
   el.style.minWidth=el.offsetWidth+'px';(function step(t){const k=clamp((t-t0)/1500),v=goal*(1-Math.pow(1-k,4));if(k<1){el.textContent=(comma?Math.round(v).toLocaleString('en-US'):v.toFixed(d))+m[2];requestAnimationFrame(step)}else{el.textContent=full;el.style.minWidth=''}})(t0)}
-function stageMotion(){arrive.disconnect();M=null;if(!moves())return;$$('[data-in]').forEach(e=>arrive.observe(e));
+function stageMotion(){arrive.disconnect();M=null;if(!moves()){still();return}$$('[data-in]').forEach(e=>arrive.observe(e));
   M={bar:$('.tabs .bar'),arcs:$$('.arc'),runs:$$('.run').map(e=>({e,x:0,d:+e.dataset.dir,w:0})),tilts:$$('.work').map(w=>({w,e:$('.tilt',w),rx:0,ry:0,k:-1})),shots:$$('.shot').map(e=>({e,p:$('.pic',e),i:$('.pic img',e),rx:0,ry:0})),quotes:$$('blockquote').map(e=>({e,w:$$('.say-w',e),k:0})),eyes:$$('.crowd svg'),tabEyes:$$('.tabs svg'),chars:$$('h1 .ch').map(e=>({e,s:0}))};
   measureMotion()}
 function measureMotion(){if(!M)return;for(const r of M.runs)r.w=r.e.firstElementChild.offsetWidth;const y=scrollY;for(const c of M.chars){c.e.style.transform='';}for(const c of M.chars){let x=0,t=0,n=c.e;while(n){x+=n.offsetLeft;t+=n.offsetTop;n=n.offsetParent}c.x=x+c.e.offsetWidth/2;c.y=t+c.e.offsetHeight/2}}
@@ -477,16 +485,34 @@ function move(now,dt){
   if(now-idle>2600&&now>nextLook&&intro>=1){nextLook=now+700+Math.random()*1900;gaze.tx=(Math.random()*2-1)*.85;gaze.ty=(Math.random()*2-1)*.7;if(!HOVER)wideTo=.94+Math.random()*.14}
   if(now>nextBlink){nextBlink=now+260+Math.random()*900;const l=E2?M.eyes:M.tabEyes,e=l[Math.floor(Math.random()*l.length)];if(e){e.classList.add('shut');setTimeout(()=>e.classList.remove('shut'),150)}}
   slow+=(dt-slow)*Math.min(1,dt*.8);if(!lite&&now>4000&&slow>1/40&&!document.hidden){lite=true;document.documentElement.classList.add('lite')} // on a slow computer the backgrounds hold still so the rest stays smooth
+  space(dt,W,H);
   if(lite)return;
-  turn+=dt*.016+Math.abs(speed)*dt*.00012;let dirtyLamp=false;for(const f of near){if(f.classList.contains('veins'))continue;f._a=turn*(f.classList.contains('b')?-1:1);f.firstElementChild.style.transform=`rotate(${f._a.toFixed(4)}rad)`;dirtyLamp=true}if(dirtyLamp&&lamp.used)lamp.moved=true;
-  dust(dt,W,H)}
+  turn+=dt*.016+Math.abs(speed)*dt*.00012;let dirtyLamp=false;for(const f of near){if(f.classList.contains('veins'))continue;f._a=turn*(f.classList.contains('b')?-1:1);f.firstElementChild.style.transform=`rotate(${f._a.toFixed(4)}rad)`;dirtyLamp=true}if(dirtyLamp&&lamp.used)lamp.moved=true}
 let D=null,slow=1/60,lite=false;
-function dust(dt,W,H){ // specks drifting in the light; they stream when you scroll
-  if(!D){const c=document.createElement('canvas');c.id='dust';c.setAttribute('aria-hidden','true');document.body.append(c);D={c,x:c.getContext('2d'),p:Array.from({length:W<900?20:46},()=>({x:Math.random(),y:Math.random(),z:.25+Math.random()*Math.random()*1.500,a:Math.random()*6.3,s:.4+Math.random()*.8,dx:0,dy:0}))}}
-  const {c,x}=D;if(c.width!==W||c.height!==H){c.width=W;c.height=H}x.clearRect(0,0,W,H);x.fillStyle=x.strokeStyle=C.accent;x.lineCap='round';
-  for(const p of D.p){p.a+=dt*p.s;p.y-=dt*(.012*p.z)+speed*dt*p.z*.32/H;p.x+=Math.sin(p.a)*dt*.012;p.y=(p.y%1+1)%1;p.x=(p.x%1+1)%1;
-    let X=p.x*W,Y=p.y*H;if(lamp.used){const ux=X-lamp.x,uy=Y-lamp.y,n=Math.hypot(ux,uy)||1,f=Math.max(0,1-n/150)*46;p.dx+=(ux/n*f-p.dx)*Math.min(1,dt*5);p.dy+=(uy/n*f-p.dy)*Math.min(1,dt*5)}X+=p.dx;Y+=p.dy;
-    x.globalAlpha=(.28+.4*(.5+.5*Math.sin(p.a*1.7)))*Math.min(1,p.z);x.lineWidth=1.300+p.z*1.900;x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y+clamp(speed*.014*p.z,-60,60)+.01);x.stroke()}}
+function space(dt,W,H){ // one deep space behind the whole page: frames tumble, dots float, lights breathe; scrolling flies into it and the pointer sways it
+  const small=W<900,rnd=(a,b)=>a+Math.random()*(b-a);
+  if(!D){const c=document.createElement('canvas');c.id='space';c.setAttribute('aria-hidden','true');document.body.prepend(c);
+    D={c,x:c.getContext('2d'),t:0,z:0,v:0,sx:0,sy:0,n:0,
+      dots:Array.from({length:small?150:420},(_,i)=>({x:rnd(-75,75),y:rnd(-48,48),z:rnd(0,190),s:i%5<2?.8:.5,k:i%5<2?0:1,p:rnd(0,6.3)})),
+      frames:Array.from({length:small?9:22},(_,i)=>{const w=rnd(8,24),d=rnd(16,165);return {w,h:w*(i%3?.5625:.625),x:rnd(-.62,.62)*d*.95,y:rnd(-.5,.5)*d*.9,z:d,a:rnd(-.5,.5),b:rnd(-.8,.8),r:rnd(-.25,.25),s:rnd(.07,.15)*(i%2?1:-1),k:i%4===0?0:1}}),
+      glows:[0,1,2].map(i=>({x:[-26,24,0][i],y:[-10,12,-4][i],z:rnd(62,110),w:rnd(75,115),p:i*2.1,k:i===1?1:0}))}}
+  if(lite&&dt&&(D.n=(D.n+1)%3)){D.skip=(D.skip||0)+dt;return} dt=Math.min(.1,dt+(D.skip||0));D.skip=0; // a slow computer draws every third picture, at a lower resolution
+  const {c,x}=D,q=lite?.6:Math.min(devicePixelRatio||1,1.5),cw=Math.round(W*q),ch=Math.round(H*q);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}
+  const cols=[hex(C.accent,BASE.accent),hex(C.paper,BASE.paper)];if(D.cols!==cols.join()){D.cols=cols.join();D.soft=[cols[0],cols[1]].map(k=>{const s=document.createElement('canvas');s.width=s.height=128;const g=s.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64),n=parseInt(k.slice(1),16),f=o=>`rgba(${n>>16},${n>>8&255},${n&255},${o})`;r.addColorStop(0,f(1));r.addColorStop(.35,f(.42));r.addColorStop(1,f(0));g.fillStyle=r;g.fillRect(0,0,128,128);return s})}
+  D.t+=dt;const total=document.documentElement.scrollHeight-H,goal=clamp(scrollY/(total||1))*70;
+  D.z+=(goal-D.z)*(1-Math.exp(-dt*3.2));if(!dt)D.z=goal;
+  const px=lamp.used?lamp.x/W*2-1:Math.sin(D.t*.23)*.7,py=lamp.used?lamp.y/H*2-1:Math.cos(D.t*.17)*.6,e=Math.min(1,dt*3);D.sx+=(px-D.sx)*e;D.sy+=(py-D.sy)*e;
+  const F=ch*.96,deep=190,at=(X,Y,Z)=>{const k=F/Z;return [cw/2+(X-D.sx*2.4)*k-D.sx*F*.03,ch/2+(Y-D.sy*2.4)*k-D.sy*F*.03]},wrap=z=>((z-D.z-D.t*1.1)%deep+deep)%deep,fade=z=>clamp((z-4)/16)*clamp((deep-z)/60);
+  x.clearRect(0,0,cw,ch);
+  for(const g of D.glows){const w=g.w*F/g.z*(1+.08*Math.sin(D.t*.9+g.p)),[X,Y]=at(g.x,g.y+Math.sin(D.t*.35+g.p)*7,g.z);x.globalAlpha=(g.k?.05:.13)*(.7+.3*Math.sin(D.t*1.05+g.p));x.drawImage(D.soft[g.k],X-w/2,Y-w/2,w,w)}
+  x.lineJoin='round';
+  for(const f of D.frames){const z=wrap(f.z);if(z<5)continue;f.b+=dt*f.s;f.a+=dt*Math.abs(f.s)*.35;const cb=Math.cos(f.b),sb=Math.sin(f.b),ca=Math.cos(f.a),sa=Math.sin(f.a),cr=Math.cos(f.r),sr=Math.sin(f.r);let ok=true;
+    const P=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{const X=u*f.w/2*cr-v*f.h/2*sr,Y=u*f.w/2*sr+v*f.h/2*cr,Z=-X*sb,Y2=Y*ca-Z*sa,Z2=Y*sa+Z*ca+z;if(Z2<2)ok=false;return at(f.x+X*cb,f.y+Y2,Z2)});if(!ok)continue;
+    x.globalAlpha=fade(z)*(f.k?.36:.7);x.strokeStyle=cols[f.k];x.lineWidth=q*(1.1+22/z);x.beginPath();P.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.stroke()}
+  for(let i=0;i<D.dots.length;i+=lite?2:1){const p=D.dots[i],z=wrap(p.z);if(z<4)continue;const [X,Y]=at(p.x,p.y,z),w=Math.max(2.4*q,p.s*F/z*1.5);if(X<-w||Y<-w||X>cw+w||Y>ch+w)continue;x.globalAlpha=fade(z)*(p.k?.6:1)*(.75+.25*Math.sin(D.t*1.6+p.p));x.drawImage(D.soft[p.k],X-w/2,Y-w/2,w,w)}
+  x.globalAlpha=1}
+const still=()=>{if(!moves())space(0,innerWidth,innerHeight)}; // reduced motion and editing: the same scene, standing still
+addEventListener('resize',still);
 addEventListener('pointermove',e=>{idle=performance.now();if(!HOVER||calm)return;const b=e.target.closest?.('.btn,.ctl button');if(b!==move.b){if(move.b)move.b.style.translate='';move.b=b}if(b){const r=b.getBoundingClientRect();b.style.translate=`${((e.clientX-r.left)/r.width-.5)*12}px ${((e.clientY-r.top)/r.height-.5)*10}px`}},{passive:true}); // buttons lean toward the pointer
 addEventListener('pointerdown',()=>{idle=performance.now()},{passive:true});
 document.addEventListener('pointerover',e=>{if(M)M.calmBand=!!e.target.closest?.('.band')});
