@@ -216,6 +216,8 @@ footer>.arc{background:var(--ink)}
 #dust{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none;will-change:transform}
 .editing #dust,html:not(.motion) #dust{display:none}
 
+@media(min-width:901px){.motion main h2,.motion footer h2,.motion .rate{width:fit-content}.motion #track-record h2{margin-inline:auto}}
+
 /* Motion. Letters land with squash and stretch, the way an animator would do it */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wd{display:inline-block;white-space:nowrap}
@@ -392,7 +394,7 @@ async function texture(){document.documentElement.style.setProperty('--grain',`u
 let E=null, cur=0, open=calm?1:0, intro=calm?1:-.15, shut=0, blink=null, eyeOn=true, dirty=true, wide=1, wideTo=1;
 const gaze={x:0,y:0,tx:0,ty:0};
 const lookAt=e=>{if(calm)return;gaze.tx=e.clientX/innerWidth*2-1;gaze.ty=Math.max(-1,Math.min(1,e.clientY/innerHeight*2-1))};
-const onIris=e=>{const s=$('.stage');if(!E||!s)return false;const b=s.getBoundingClientRect();return Math.hypot(e.clientX-b.left-E.cx,e.clientY-b.top-E.cy)<E.r};
+const onIris=e=>{const s=$('.stage');if(!E||!s)return false;const b=s.getBoundingClientRect();return Math.hypot(e.clientX-b.left-b.width/2,e.clientY-b.top-E.cy/s.offsetHeight*b.height)<E.r};
 if(lampy){addEventListener('pointermove',e=>{lookAt(e);lamp.tx=e.clientX;lamp.ty=e.clientY;if(!lamp.used){lamp.used=true;lamp.x=lamp.tx;lamp.y=lamp.ty}lamp.moved=true;
   const s=$('.stage'),on=eyeOn&&!!e.target.closest?.('.stage')&&onIris(e);if(s)s.style.cursor=on?'pointer':'';wideTo=on?1.09:1},{passive:true})}
 addEventListener('pointerdown',lookAt,{passive:true}); // on a phone the eye turns to where you tap
@@ -401,7 +403,7 @@ document.addEventListener('click',e=>{if(e.target.closest?.('#next')||e.target.c
 const sized=new ResizeObserver(()=>measure());
 const seesEye=new IntersectionObserver(es=>{eyeOn=es[0].isIntersecting;const v=$('.pupil video');if(v&&v.src)eyeOn&&!calm?run(v):v.pause()});
 function measure(){
-  const s=$('.stage'); if(!s) return; const b=s.getBoundingClientRect(),w=b.width,h=b.height,wide=innerWidth>900; if(!w||!h) return;
+  const s=$('.stage'); if(!s) return; const w=s.offsetWidth,h=s.offsetHeight,wide=innerWidth>900; if(!w||!h) return;
   fitName();
   const top=wide?$('h1').offsetHeight*1.12:0,H=h-top,a=Math.min(w*(wide?(w<1300?.36:.4):.485),H*1.15),B=Math.min(H*.46,a*.8);
   E={cx:w/2,cy:top+H*.5,a,b:B,r:B*.99,p:B*.74}; iris(); dirty=true;const st=s.style;st.setProperty('--ex',E.cx+'px');st.setProperty('--ey',E.cy+'px');st.setProperty('--er',E.r+'px');
@@ -454,15 +456,23 @@ function fitName(){ // one line across the top on wide screens, the largest that
 
 /* ---------- Motion ---------- */
 const HOVER=matchMedia('(hover:hover)').matches, clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const sway={x:0,y:0}; // where the mouse is, -1 to 1, catching up softly
+// What follows the mouse: [what, sideways px, up and down px, tilt in degrees]. Bigger numbers sit closer to you.
+const LAYERS=[['#home h1',17,11,3.5],['.stage',34,11,8],['.say',44,22,8],['.what',58,28,8],['main h2,footer h2',26,14,4],['.side',46,24,7],['.game',30,18,8],['.stars',58,26,0],['blockquote',30,18,7],['figcaption',66,30,0],['.rate',34,20,7],['#rates>.btn',60,30,0],['.pupil2',-34,-16,9],['.facts',40,20,0],['#contact',30,18,5],['.links',50,26,0],['.peek',58,26,10],['.crowd',36,14,0]];
+const onScreen=new IntersectionObserver(es=>es.forEach(e=>{if(e.target._l)e.target._l.on=e.isIntersecting}),{rootMargin:'90px'});
 let M=null, speed=0, lastY=scrollY, idle=0, nextLook=0, nextBlink=0, turn=0;
 const arrive=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;arrive.unobserve(e.target);e.target.classList.add('in');$$('[data-count]',e.target).forEach(count)}),{threshold:.25,rootMargin:'0px 0px -7% 0px'});
 function count(el){ // numbers run up to their real value
   const full=el.textContent,m=full.match(/^([\d.,]+)(.*)$/s);if(!m||!moves())return;const goal=parseFloat(m[1].replace(/,/g,'')),d=(m[1].split('.')[1]||'').length,comma=m[1].includes(','),t0=performance.now();if(!goal)return;
   el.style.minWidth=el.offsetWidth+'px';(function step(t){const k=clamp((t-t0)/1500),v=goal*(1-Math.pow(1-k,4));if(k<1){el.textContent=(comma?Math.round(v).toLocaleString('en-US'):v.toFixed(d))+m[2];requestAnimationFrame(step)}else{el.textContent=full;el.style.minWidth=''}})(t0)}
-function stageMotion(){arrive.disconnect();M=null;if(!moves()){still();return}$$('[data-in]').forEach(e=>arrive.observe(e));
+function stageMotion(){arrive.disconnect();onScreen.disconnect();M=null;if(!moves()){still();return}$$('[data-in]').forEach(e=>arrive.observe(e));
   M={bar:$('.tabs .bar'),arcs:$$('.arc'),runs:$$('.run').map(e=>({e,x:0,d:+e.dataset.dir,w:0})),tilts:$$('.work').map(w=>({w,e:$('.tilt',w),rx:0,ry:0,k:-1})),shots:$$('.shot').map(e=>({e,p:$('.pic',e),i:$('.pic img',e),rx:0,ry:0})),quotes:$$('blockquote').map(e=>({e,w:$$('.say-w',e),k:0})),eyes:$$('.crowd svg'),tabEyes:$$('.tabs svg'),chars:$$('h1 .ch').map(e=>({e,s:0}))};
+  M.layers=LAYERS.flatMap(([q,x,y,d])=>$$(q).map((e,i)=>e._l={e,x:x+(q==='.game'?i*14:0),y,d,on:false}));M.layers.forEach(l=>onScreen.observe(l.e));
   measureMotion()}
-function measureMotion(){if(!M)return;for(const r of M.runs)r.w=r.e.firstElementChild.offsetWidth;const y=scrollY;for(const c of M.chars){c.e.style.transform='';}for(const c of M.chars){let x=0,t=0,n=c.e;while(n){x+=n.offsetLeft;t+=n.offsetTop;n=n.offsetParent}c.x=x+c.e.offsetWidth/2;c.y=t+c.e.offsetHeight/2}}
+function room(l){ // how far it can slide each way before it would leave the window
+  let x=0,n=l.e;while(n){x+=n.offsetLeft;n=n.offsetParent}const w=l.e.offsetWidth,W=document.documentElement.clientWidth,grow=w*w/4*Math.sin(l.d*Math.PI/180)/1500+8,k=Math.min(1.15,W/1440),free=l.x<0||l.e.matches('.stage');
+  l.l=free?l.x*k:Math.max(0,Math.min(l.x*k,x-grow));l.r=free?l.x*k:Math.max(0,Math.min(l.x*k,W-x-w-grow))}
+function measureMotion(){if(!M)return;M.layers.forEach(room);for(const r of M.runs)r.w=r.e.firstElementChild.offsetWidth;const y=scrollY;for(const c of M.chars){c.e.style.transform='';}for(const c of M.chars){let x=0,t=0,n=c.e;while(n){x+=n.offsetLeft;t+=n.offsetTop;n=n.offsetParent}c.x=x+c.e.offsetWidth/2;c.y=t+c.e.offsetHeight/2}}
 addEventListener('resize',()=>measureMotion());
 function move(now,dt){
   if(!M)return; const H=innerHeight,W=innerWidth,y=scrollY;
@@ -471,10 +481,13 @@ function move(now,dt){
   const T=M.tilts.map(t=>t.w.getBoundingClientRect()),G=M.shots.map(s=>s.e.getBoundingClientRect()),Q=M.quotes.map(q=>q.k<1?q.e.getBoundingClientRect():null),R=M.runs.map(r=>r.e.parentNode.getBoundingClientRect()),crowd=M.eyes[0]&&M.eyes[0].closest('.crowd').getBoundingClientRect(),E2=crowd&&crowd.top<H&&crowd.bottom>0?M.eyes.map(e=>e.getBoundingClientRect()):null;
   const total=document.documentElement.scrollHeight-H; const p=clamp(y/total).toFixed(4);if(p!==M.p){M.p=p;M.bar.style.transform=`scaleX(${p})`}
   const flex=(1+clamp(Math.abs(speed)/2600,0,.75)).toFixed(3);if(flex!==M.flex){M.flex=flex;M.arcs.forEach(e=>e.style.transform=flex==='1.000'?'':`scaleY(${flex})`)} // the eyelid curves stretch with scroll speed
+  if(HOVER&&W>900&&lamp.used){const e=1-Math.exp(-dt*5),k=Math.min(1.15,W/1440);sway.x+=(clamp(lamp.tx/W*2-1,-1,1)-sway.x)*e;sway.y+=(clamp(lamp.ty/H*2-1,-1,1)-sway.y)*e;
+    for(const l of M.layers){if(!l.on)continue;const s=`perspective(1500px) translate3d(${(sway.x*(sway.x<0?l.l:l.r)).toFixed(1)}px,${(sway.y*l.y*k).toFixed(1)}px,0)`+(l.d?` rotateX(${(sway.y*l.d*.8).toFixed(2)}deg) rotateY(${(-sway.x*l.d).toFixed(2)}deg)`:'');if(s!==l.s){l.s=s;l.e.style.transform=s}}}
+  else if(M.layers.some(l=>l.s))for(const l of M.layers)if(l.s){l.s='';l.e.style.transform=''} // small window: everything back in place
   M.tilts.forEach((t,i)=>{const b=T[i];if(b.top>H||b.bottom<0)return; // each recording stands up as it arrives, then leans toward the pointer
-    const k=clamp((H*1.02-b.top)/(H*.72)),e=1-Math.pow(1-k,2),on=HOVER&&lamp.used&&lamp.y>b.top&&lamp.y<b.bottom;
-    t.rx+=((on?-(lamp.y/H-.5)*7:0)-t.rx)*Math.min(1,dt*6);t.ry+=((on?(lamp.x/W-.5)*9:0)-t.ry)*Math.min(1,dt*6);
-    const side=i%2?-1:1,s=`perspective(1500px) translateY(${((1-e)*90).toFixed(1)}px) rotateX(${((1-e)*42+t.rx).toFixed(2)}deg) rotateY(${((1-e)*-16*side+t.ry).toFixed(2)}deg) scale(${(.8+.2*e).toFixed(4)})`;
+    const k=clamp((H*1.02-b.top)/(H*.72)),e=1-Math.pow(1-k,2),on=HOVER&&lamp.used;
+    t.rx+=((on?-(lamp.y/H-.5)*11:0)-t.rx)*Math.min(1,dt*6);t.ry+=((on?(lamp.x/W-.5)*11:0)-t.ry)*Math.min(1,dt*6);
+    const side=i%2?-1:1,s=`perspective(1500px) translate(${(t.ry*2.4).toFixed(1)}px,${((1-e)*90-t.rx*2).toFixed(1)}px) rotateX(${((1-e)*42-t.rx).toFixed(2)}deg) rotateY(${((1-e)*-16*side-t.ry).toFixed(2)}deg) scale(${(.8+.2*e).toFixed(4)})`;
     if(s!==t.s){t.s=s;t.e.style.transform=s}});
   M.shots.forEach((s,i)=>{const b=G[i];if(b.top>H||b.bottom<0)return;const on=HOVER&&lamp.used&&lamp.x>b.left&&lamp.x<b.right&&lamp.y>b.top&&lamp.y<b.bottom;
     s.rx+=((on?-((lamp.y-b.top)/b.height-.5)*14:0)-s.rx)*Math.min(1,dt*8);s.ry+=((on?((lamp.x-b.left)/b.width-.5)*16:0)-s.ry)*Math.min(1,dt*8);
@@ -506,7 +519,7 @@ function space(dt,W,H){ // one deep space behind the whole page: frames tumble, 
   D.t+=dt;const total=document.documentElement.scrollHeight-H,goal=clamp(scrollY/(total||1))*70;
   D.z+=(goal-D.z)*(1-Math.exp(-dt*3.2));if(!dt)D.z=goal;
   const px=lamp.used?lamp.x/W*2-1:Math.sin(D.t*.23)*.7,py=lamp.used?lamp.y/H*2-1:Math.cos(D.t*.17)*.6,e=Math.min(1,dt*3);D.sx+=(px-D.sx)*e;D.sy+=(py-D.sy)*e;
-  const F=ch*.96,deep=190,at=(X,Y,Z)=>{const k=F/Z;return [cw/2+(X-D.sx*2.4)*k-D.sx*F*.03,ch/2+(Y-D.sy*2.4)*k-D.sy*F*.03]},wrap=z=>((z-D.z-D.t*1.1)%deep+deep)%deep,fade=z=>clamp((z-4)/16)*clamp((deep-z)/60);
+  const F=ch*.96,deep=190,at=(X,Y,Z)=>{const k=F/Z;return [cw/2+(X-D.sx*6)*k-D.sx*F*.05,ch/2+(Y-D.sy*5)*k-D.sy*F*.04]},wrap=z=>((z-D.z-D.t*1.1)%deep+deep)%deep,fade=z=>clamp((z-4)/16)*clamp((deep-z)/60);
   x.clearRect(0,0,cw,ch);
   for(const g of D.glows){const w=g.w*F/g.z*(1+.08*Math.sin(D.t*.9+g.p)),[X,Y]=at(g.x,g.y+Math.sin(D.t*.35+g.p)*7,g.z);x.globalAlpha=(g.k?.05:.13)*(.7+.3*Math.sin(D.t*1.05+g.p));x.drawImage(D.soft[g.k],X-w/2,Y-w/2,w,w)}
   x.lineJoin='round';
